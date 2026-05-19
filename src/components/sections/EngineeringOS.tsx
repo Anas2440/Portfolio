@@ -6,13 +6,13 @@ const icons = [Layers3, Radio, GitBranch, BrainCircuit];
 
 const EngineeringOS = () => {
   return (
-    <section id="build" className="content-section relative py-28">
-      <div className="orb left-[-12rem] top-20 h-[420px] w-[420px] bg-[#78c4ff]/[0.045]" />
+    <section className="content-section relative py-20 md:py-28">
+      <div className="orb left-[-12rem] top-20 hidden h-[420px] w-[420px] bg-[#78c4ff]/[0.04] md:block" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
-        <Reveal className="mb-14 max-w-3xl">
+        <Reveal className="mb-12 max-w-3xl md:mb-14">
           <p className="section-label mb-4">How I Build</p>
-          <h2 className="font-display text-[clamp(2.35rem,5vw,4.4rem)] leading-[1.02] tracking-normal">
+          <h2 className="font-display text-[clamp(2.15rem,5vw,4.4rem)] leading-[1.02] tracking-normal">
             Product instincts wired into engineering systems.
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-subdued">
@@ -21,14 +21,14 @@ const EngineeringOS = () => {
           </p>
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
           {principles.map((principle, index) => {
             const Icon = icons[index] ?? Sparkles;
 
             return (
-              <Reveal key={principle.label} delay={index * 70}>
-                <article className="project-card h-full rounded-[24px] border border-white/[0.08] bg-white/[0.035] p-7" data-cameo-signal>
-                  <div className="mb-8 flex items-center justify-between gap-4">
+              <Reveal key={principle.label} className="min-w-[82vw] snap-start md:min-w-0" delay={index * 70}>
+                <article className="project-card h-full rounded-[24px] border border-white/[0.08] bg-white/[0.035] p-6 md:p-7" data-cameo-signal>
+                  <div className="mb-7 flex items-center justify-between gap-4 md:mb-8">
                     <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.045]">
                       <Icon className="h-5 w-5 text-[#78c4ff]" />
                     </div>
@@ -44,14 +44,14 @@ const EngineeringOS = () => {
           })}
         </div>
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="mt-10 grid gap-5 md:mt-16 md:gap-6 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <div className="rounded-[28px] border border-white/[0.08] bg-[#0b1320]/72 p-7">
               <div className="flex items-center gap-2 text-sm font-semibold text-[#f4c46c]">
                 <CheckCircle2 className="h-4 w-4" />
                 Product Engineering Principles
               </div>
-              <div className="mt-7 space-y-4">
+              <div className="mt-6 space-y-4 md:mt-7">
                 {buildSystems.map((item) => (
                   <div key={item} className="flex items-start gap-3 text-sm leading-relaxed text-white/72">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#78c4ff]" />
@@ -68,9 +68,9 @@ const EngineeringOS = () => {
               <h3 className="text-2xl font-semibold leading-tight text-white/90">
                 AI as engineering leverage, not casual prompting.
               </h3>
-              <div className="mt-7 grid gap-4 md:grid-cols-3">
+              <div className="-mx-7 mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-7 pb-1 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
                 {aiWorkflow.map((item) => (
-                  <div key={item.title} className="rounded-2xl border border-white/[0.075] bg-white/[0.035] p-5">
+                  <div key={item.title} className="min-w-[72vw] snap-start rounded-2xl border border-white/[0.075] bg-white/[0.035] p-5 md:min-w-0">
                     <h4 className="text-sm font-semibold text-white/90">{item.title}</h4>
                     <p className="mt-3 text-sm leading-relaxed text-muted">{item.body}</p>
                   </div>

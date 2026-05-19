@@ -42,7 +42,7 @@ const WorldBackdrop = () => (
     {beams.map((beam, index) => (
       <div
         key={beam.className}
-        className={`ambient-beam absolute rounded-[999px] blur-2xl ${beam.className}`}
+        className={`ambient-beam absolute hidden rounded-[999px] blur-2xl md:block ${beam.className}`}
         style={{
           background: beam.background,
           transform: `rotate(${beam.rotate}deg)`,
@@ -53,8 +53,8 @@ const WorldBackdrop = () => (
       />
     ))}
 
-    <div className="ambient-line ambient-line-top absolute inset-x-0 top-[14%] h-px bg-gradient-to-r from-transparent via-[#f4c46c]/35 to-transparent" />
-    <div className="ambient-line ambient-line-bottom absolute inset-x-0 bottom-[18%] h-px bg-gradient-to-r from-transparent via-[#9ed1ff]/28 to-transparent" />
+    <div className="ambient-line ambient-line-top absolute inset-x-0 top-[14%] hidden h-px bg-gradient-to-r from-transparent via-[#f4c46c]/35 to-transparent md:block" />
+    <div className="ambient-line ambient-line-bottom absolute inset-x-0 bottom-[18%] hidden h-px bg-gradient-to-r from-transparent via-[#9ed1ff]/28 to-transparent md:block" />
 
     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_55%,rgba(2,5,10,0.55)_100%)]" />
     <div className="noise absolute inset-0 opacity-15" />

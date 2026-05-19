@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import resumePdf from '../../AnasParekh.pdf';
+import { scrollToAnchor } from '../utils/scrollToAnchor';
 
 const navItems = [
   { label: 'Build OS', href: '#build' },
   { label: 'Work', href: '#projects' },
   { label: 'Stack', href: '#skills' },
+  { label: 'Journal', href: '#journal' },
   { label: 'Experience', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -40,13 +42,7 @@ const Navbar = () => {
   const scrollTo = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault();
     setMobileOpen(false);
-
-    if (href === '#') {
-      window.scrollTo({ top: 0 });
-      return;
-    }
-
-    document.querySelector(href)?.scrollIntoView({ block: 'start' });
+    scrollToAnchor(href);
   };
 
   return (

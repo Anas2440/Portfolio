@@ -32,13 +32,13 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="content-section relative overflow-hidden py-28">
-      <div className="orb left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 bg-[#f4c46c]/[0.04]" />
+    <section className="content-section relative overflow-hidden py-20 md:py-28">
+      <div className="orb left-1/2 top-1/2 hidden h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 bg-[#f4c46c]/[0.035] md:block" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <Reveal>
-            <p className="section-label mb-4">Recruiter Signal</p>
+            <p className="section-label mb-4">Collaboration Signal</p>
             <h2 className="font-display text-[clamp(2.35rem,5vw,4rem)] leading-[1.02] tracking-normal">
               Bring me a product problem, not just a ticket.
             </h2>
@@ -96,7 +96,7 @@ const ContactSection = () => {
           </Reveal>
 
           <Reveal direction="right" delay={100}>
-            <div className="relative overflow-hidden rounded-[30px] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.016))] p-8 sm:p-10">
+            <div className="relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.016))] p-6 sm:rounded-[30px] sm:p-10">
               <div className="absolute left-8 right-8 top-0 h-px bg-gradient-to-r from-transparent via-apple-blue/40 to-transparent" />
 
               {formState === 'success' ? (

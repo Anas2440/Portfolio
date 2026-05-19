@@ -23,6 +23,7 @@
     scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
     scroll-padding-top: 84px;
     overflow-x: clip;
   }
@@ -36,7 +37,9 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
     overflow-x: clip;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: none;
     overscroll-behavior-y: auto;
+    font-synthesis-weight: none;
   }
 
   ::selection {
@@ -75,8 +78,8 @@
       linear-gradient(180deg, rgba(255,255,255,0.052), rgba(255,255,255,0.018)),
       rgba(255,255,255,0.02);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(10px) saturate(1.12);
-    -webkit-backdrop-filter: blur(10px) saturate(1.12);
+    backdrop-filter: blur(8px) saturate(1.08);
+    -webkit-backdrop-filter: blur(8px) saturate(1.08);
     box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.07);
   }
 
@@ -87,8 +90,8 @@
       rgba(255,255,255,0.02);
     border: 1px solid var(--glass-border);
     border-radius: 20px;
-    backdrop-filter: blur(8px) saturate(1.08);
-    -webkit-backdrop-filter: blur(8px) saturate(1.08);
+    backdrop-filter: blur(6px) saturate(1.06);
+    -webkit-backdrop-filter: blur(6px) saturate(1.06);
     box-shadow: 0 16px 44px rgba(0,0,0,0.22), 0 0 0 1px rgba(255,255,255,0.045) inset;
     transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
   }
@@ -143,8 +146,9 @@
   .orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(48px);
+    filter: blur(34px);
     pointer-events: none;
+    contain: paint;
   }
 
   .world-shell {
@@ -291,6 +295,14 @@
 
   .content-section {
     position: relative;
+    contain: layout paint style;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+
+  .deferred-section {
+    position: relative;
+    contain: layout paint style;
   }
 
   .operator-cameo {
@@ -299,6 +311,7 @@
     --attention: 0;
     transform: translate3d(calc(var(--look-x) * 5px), calc(var(--look-y) * 4px), 0);
     transition: transform 0.18s ease-out;
+    will-change: transform;
   }
 
   .operator-cameo[data-attention="true"] {
@@ -323,10 +336,12 @@
 
   .operator-orbit {
     animation: operator-orbit 18s linear infinite;
+    will-change: transform;
   }
 
   .operator-scan {
     animation: operator-scan 4.8s ease-in-out infinite;
+    will-change: transform, opacity;
   }
 }
 
@@ -425,6 +440,7 @@
 
   .ambient-beam {
     opacity: 0.72;
+    contain: paint;
   }
 
   .ambient-line {
@@ -498,6 +514,19 @@
     animation: scene-float 8s ease-in-out infinite;
   }
 
+  .snap-x {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-x::-webkit-scrollbar {
+    display: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
   .scene-device-glow {
     background: linear-gradient(145deg, rgba(41,151,255,0.22), rgba(76,217,100,0.06));
     filter: blur(36px);
@@ -569,6 +598,32 @@
     .skill-fill,
     .skill-shimmer {
       transform: scaleX(1);
+    }
+  }
+
+  @media (hover: none) {
+    .glass-card:hover,
+    .surface-card:hover,
+    .stat-card:hover,
+    .project-card:hover,
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    html,
+    body {
+      overflow-x: hidden;
+    }
+
+    .content-section {
+      contain-intrinsic-size: auto 760px;
+    }
+
+    .orb {
+      display: none;
     }
   }
 }

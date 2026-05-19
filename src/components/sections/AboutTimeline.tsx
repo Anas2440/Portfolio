@@ -4,15 +4,15 @@ import { experiences, profile } from '../../data/resumeData';
 
 const AboutTimeline = () => {
   return (
-    <section id="about" className="content-section relative py-28">
-      <div className="orb right-[-12rem] top-1/2 h-[480px] w-[480px] -translate-y-1/2 bg-[#7ac4ff]/[0.04]" />
+    <section className="content-section relative py-20 md:py-28">
+      <div className="orb right-[-12rem] top-1/2 hidden h-[480px] w-[480px] -translate-y-1/2 bg-[#7ac4ff]/[0.035] md:block" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
-        <div className="mb-14 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div className="mb-12 grid gap-8 md:mb-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <Reveal>
             <p className="section-label mb-4">Experience</p>
-            <h2 className="font-display text-[clamp(2.35rem,5vw,4.2rem)] leading-[1.02] tracking-normal">
-              A timeline of shipping, integrating, and owning product details.
+            <h2 className="font-display text-[clamp(2.15rem,5vw,4.2rem)] leading-[1.02] tracking-normal">
+              A shipping journey, not a resume trail.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-subdued">
               My work has moved from building polished app surfaces to owning the system behavior
@@ -65,7 +65,7 @@ const AboutTimeline = () => {
                 </div>
               </div>
 
-              <article className="project-card rounded-[24px] border border-white/[0.075] bg-white/[0.032] p-7" data-cameo-signal>
+              <article className="project-card rounded-[24px] border border-white/[0.075] bg-white/[0.032] p-6 md:p-7" data-cameo-signal>
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
                   <div>
                     {experience.current && <span className="badge mb-3 inline-block">Current</span>}

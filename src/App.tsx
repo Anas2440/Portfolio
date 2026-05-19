@@ -1,17 +1,52 @@
+import { Suspense, lazy, useEffect } from 'react';
 import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import FloatingWidget from './components/FloatingWidget';
-import Home from './pages/Home';
+import { scrollToAnchor } from './utils/scrollToAnchor';
+
+const Home = lazy(() => import('./pages/Home'));
+const Footer = lazy(() => import('./components/Footer'));
+const FloatingWidget = lazy(() => import('./components/FloatingWidget'));
+
+const PageFallback = () => (
+  <div className="min-h-screen bg-[#070b12]" aria-hidden>
+    <div className="mx-auto flex min-h-screen max-w-6xl items-center px-6">
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-white/12 to-transparent" />
+    </div>
+  </div>
+);
 
 function App() {
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const anchor = target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!anchor) return;
+
+      const href = anchor.getAttribute('href');
+      if (!href) return;
+
+      event.preventDefault();
+      scrollToAnchor(href);
+    };
+
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
   return (
     <div className="dark min-h-screen bg-[#070b12]">
       <Navbar />
       <main>
-        <Home />
+        <Suspense fallback={<PageFallback />}>
+          <Home />
+        </Suspense>
       </main>
-      <Footer />
-      <FloatingWidget />
+      <Suspense fallback={null}>
+        <Footer />
+        <FloatingWidget />
+      </Suspense>
     </div>
   );
 }

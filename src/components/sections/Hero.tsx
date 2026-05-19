@@ -5,7 +5,7 @@ import { profile, stats } from '../../data/resumeData';
 
 const Hero = () => {
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
+    <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden">
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
         <div
           className="absolute inset-0"
@@ -19,8 +19,8 @@ const Hero = () => {
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-14 pt-24 md:pt-24">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-14 pt-20 md:pt-24">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
           <div className="text-left">
             <Reveal className="mb-6" delay={40}>
               <span className="badge">
@@ -29,7 +29,7 @@ const Hero = () => {
               </span>
             </Reveal>
 
-            <Reveal as="p" className="section-label mb-5" delay={80}>
+            <Reveal as="p" className="section-label mb-5 hidden md:block" delay={80}>
               Realtime mobile systems · native interface thinking · calm product execution
             </Reveal>
 
@@ -48,7 +48,7 @@ const Hero = () => {
                 I build realtime iOS products where architecture, interface feel, and product judgment
                 move together. Swift, UIKit, SwiftUI, BLE, sockets, Firebase, and AI-assisted workflows.
               </p>
-              <p className="text-[0.98rem] leading-relaxed text-muted">
+              <p className="hidden text-[0.98rem] leading-relaxed text-muted md:block">
                 The work sits between product ownership and systems engineering: fast native surfaces,
                 reliable integrations, calm state handling, and App Store-ready execution.
               </p>
@@ -64,7 +64,7 @@ const Hero = () => {
               </a>
             </Reveal>
 
-            <Reveal className="mt-10 grid gap-3 sm:grid-cols-3" delay={260}>
+            <Reveal className="mt-10 hidden gap-3 md:grid md:grid-cols-3" delay={260}>
               <div className="glass-card noise rounded-2xl p-4">
                 <div className="flex items-center gap-2 text-white/75">
                   <BrainCircuit className="h-4 w-4 text-[#f4c46c]" />
@@ -88,28 +88,29 @@ const Hero = () => {
               </div>
             </Reveal>
 
-            <Reveal className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4" delay={320}>
+            <Reveal className="mt-9 hidden grid-cols-2 gap-3 md:grid md:grid-cols-4" delay={320}>
               {stats.map((stat) => (
                 <div key={stat.label} className="stat-card rounded-[22px] border border-white/8 bg-white/[0.03] px-4 py-5">
                   <div className="font-display text-3xl leading-none text-[#f6efe0]">{stat.value}</div>
                   <div className="mt-2 text-[11px] uppercase text-white/45">{stat.label}</div>
+                  <div className="mt-3 text-[10px] uppercase text-[#9ed1ff]/65">{stat.signal}</div>
                 </div>
               ))}
             </Reveal>
 
-            <Reveal className="mt-7 flex items-center gap-2 text-sm text-muted" delay={360}>
+            <Reveal className="mt-7 hidden items-center gap-2 text-sm text-muted md:flex" delay={360}>
               <MapPin className="h-4 w-4 text-[#9ed1ff]" />
               <span>{profile.location} · available for remote product teams and contract builds</span>
             </Reveal>
           </div>
 
-          <Reveal className="relative h-[440px] sm:h-[500px] lg:h-[560px]" direction="right" delay={180}>
+          <Reveal className="relative h-[320px] sm:h-[500px] lg:h-[560px]" direction="right" delay={180}>
             <OperatorCameo />
           </Reveal>
         </div>
       </div>
 
-      <div className="hero-scroll-hint absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1">
+      <div className="hero-scroll-hint absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 md:flex">
         <span className="text-[10px] uppercase text-muted/40">Scroll</span>
         <div className="hero-scroll-line h-9 w-px bg-gradient-to-b from-white/20 to-transparent" />
       </div>

@@ -1,53 +1,39 @@
-import React, { Suspense, lazy, useEffect, useState } from "react";
+import { lazy } from "react";
 import Hero from "../components/sections/Hero";
 import WorldBackdrop from "../components/WorldBackdrop";
+import DeferredSection from "../components/DeferredSection";
 
 const EngineeringOS = lazy(() => import("../components/sections/EngineeringOS"));
 const Projects = lazy(() => import("../components/sections/Projects"));
 const Skills = lazy(() => import("../components/sections/Skills"));
+const BuildJournal = lazy(() => import("../components/sections/BuildJournal"));
 const AboutTimeline = lazy(() => import("../components/sections/AboutTimeline"));
 const ContactSection = lazy(() => import("../components/sections/ContactSection"));
 
-const SectionFallback = () => (
-  <div className="mx-auto min-h-[360px] max-w-6xl px-6 py-16">
-    <div className="surface-card h-40 animate-pulse rounded-[24px] opacity-40" />
-  </div>
-);
-
 const Home = () => {
-  const [loadSections, setLoadSections] = useState(false);
-
-  useEffect(() => {
-    const handle = window.setTimeout(() => setLoadSections(true), 80);
-    return () => window.clearTimeout(handle);
-  }, []);
-
   return (
     <div className="relative overflow-x-clip pb-20 text-white selection:bg-apple-blue selection:text-white">
       <WorldBackdrop />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.018),transparent_16%,transparent_86%,rgba(255,255,255,0.016))]" />
       <Hero />
-      {loadSections ? (
-        <>
-          <Suspense fallback={<SectionFallback />}>
-            <EngineeringOS />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <Projects />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <Skills />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <AboutTimeline />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <ContactSection />
-          </Suspense>
-        </>
-      ) : (
-        <SectionFallback />
-      )}
+      <DeferredSection anchorId="build" minHeightClass="min-h-[720px] md:min-h-[980px]">
+        <EngineeringOS />
+      </DeferredSection>
+      <DeferredSection anchorId="projects" minHeightClass="min-h-[980px] md:min-h-[1280px]">
+        <Projects />
+      </DeferredSection>
+      <DeferredSection anchorId="skills" minHeightClass="min-h-[760px] md:min-h-[920px]">
+        <Skills />
+      </DeferredSection>
+      <DeferredSection anchorId="journal" minHeightClass="min-h-[720px] md:min-h-[820px]">
+        <BuildJournal />
+      </DeferredSection>
+      <DeferredSection anchorId="about" minHeightClass="min-h-[820px] md:min-h-[960px]">
+        <AboutTimeline />
+      </DeferredSection>
+      <DeferredSection anchorId="contact" minHeightClass="min-h-[760px] md:min-h-[820px]">
+        <ContactSection />
+      </DeferredSection>
     </div>
   );
 };

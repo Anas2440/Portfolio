@@ -13,10 +13,19 @@ export const profile = {
 };
 
 export const stats = [
-  { value: '10+', label: 'Apps Shipped' },
-  { value: '100K+', label: 'Downloads Influenced' },
-  { value: '3+', label: 'Years in iOS' },
-  { value: '24/7', label: 'Realtime Systems' },
+  { value: '10+', label: 'Apps Shipped', signal: 'Release-aware' },
+  { value: '100K+', label: 'Downloads Influenced', signal: 'Product use' },
+  { value: '3+', label: 'Years in iOS', signal: 'Native-first' },
+  { value: '24/7', label: 'Realtime Systems', signal: 'Stable state' },
+];
+
+export const signalStates = [
+  'Realtime-safe',
+  'Stable',
+  'Signal verified',
+  'Release-aware',
+  'Native-first',
+  'System healthy',
 ];
 
 export const principles = [
@@ -79,14 +88,13 @@ export const experiences = [
     company: 'smartData Enterprises Inc',
     current: true,
     description:
-      'Building enterprise-grade iOS applications with Swift and UIKit, with a strong focus on scalable, high-performance mobile solutions.',
+      'Owning enterprise iOS surfaces where realtime data, device connectivity, subscriptions, and product constraints need to move as one system.',
     highlights: [
-      'Integrated Polar SDK for real-time heart rate monitoring and BLE-based sensor connectivity.',
-      'Implemented BLE controller scanning, pairing, connection state handling, and live data streaming.',
-      'Developed socket communication, subscription flows, and feature-based access control modules.',
-      'Integrated REST APIs and backend services for reliable synchronization and app performance.',
-      'Worked with real-time data pipelines and API-driven flows requiring background thread management and reliable state sync.',
-      'Worked in Agile cycles with daily progress updates and weekly deliverable planning.',
+      'Polar SDK and BLE sensor connectivity',
+      'Scanning, pairing, connection recovery, and live stream state',
+      'Socket communication and subscription access control',
+      'REST synchronization with background thread discipline',
+      'Weekly delivery loops with visible product risk',
     ],
   },
   {
@@ -95,13 +103,13 @@ export const experiences = [
     company: 'Amin Softtech LLP',
     current: false,
     description:
-      'Developed and launched 10+ iOS applications across social, fitness, education, and utility categories on the App Store.',
+      'Shipped a wide product range across social, fitness, education, and utility apps, building the release muscle behind repeated App Store delivery.',
     highlights: [
-      'Helped drive 100,000+ total downloads across shipped applications.',
-      'Used UIKit and Combine to improve UI performance and increase user engagement.',
-      'Integrated RESTful APIs and improved data retrieval speed across key workflows.',
-      'Optimized app performance and reduced application load times.',
-      'Contributed to unit and UI testing, reusable component libraries, and team delivery efficiency.',
+      '10+ launched iOS products across multiple categories',
+      '100,000+ total downloads influenced',
+      'UIKit and Combine UI performance improvements',
+      'REST integration and faster data retrieval paths',
+      'Reusable components, UI tests, and release support',
     ],
   },
 ];
@@ -110,14 +118,19 @@ export const projects = [
   {
     title: 'CalmTrade',
     type: 'Fintech wellness system',
+    context:
+      'A trading wellness platform for day traders combining biometric data, HealthKit, broker sync, and reflective journaling.',
     description:
-      'A trading wellness platform for day traders combining biometric data, HealthKit, realtime broker sync, and performance journaling.',
+      'A trading wellness platform for day traders combining biometric data, HealthKit, broker sync, and reflective journaling.',
     challenge:
       'Help traders understand emotional and biometric patterns without making the product feel clinical or noisy.',
     decisions:
-      'Built around realtime sensor state, broker sync, local persistence, clear recovery paths, and calm journal surfaces.',
+      'Separated sensor state, broker events, and journal persistence so each flow could fail gracefully without collapsing the session.',
+    systemDesign:
+      'Polar SDK and HealthKit feed local state, socket events synchronize trading context, and persistence keeps the recovery path visible.',
     outcome:
       'A product system that connects body signals, trading behavior, and reflective workflows in one native experience.',
+    signal: 'Realtime-safe',
     tags: ['CoreData', 'Polar SDK', 'BLE', 'Socket.IO', 'REST APIs', 'SwiftUI'],
     systems: ['Realtime biometrics', 'HealthKit sync', 'Socket state', 'Local persistence'],
     accent: 'rgba(122,196,255,0.08)',
@@ -126,14 +139,19 @@ export const projects = [
   {
     title: 'First Face',
     type: 'Fashion operations platform',
+    context:
+      'A mobile command layer for fashion show teams handling casting, fittings, look orders, timing, and production movement.',
     description:
-      'A full-featured mobile solution for fashion show teams, streamlining casting, fittings, look orders, and show timing.',
+      'A mobile command layer for fashion show teams handling casting, fittings, look orders, timing, and production movement.',
     challenge:
       'Replace scattered show-day coordination with an interface that stays fast under production pressure.',
     decisions:
-      'Prioritized role-aware workflows, structured lists, push notification paths, and simple operator-friendly screens.',
+      'Prioritized role-aware workflows, structured operational lists, push paths, and low-friction screens for staff under time pressure.',
+    systemDesign:
+      'The app treats show data as ordered operational state: roles define access, lists define action, and alerts move changes through the team.',
     outcome:
       'A mobile command layer for teams coordinating people, timing, assets, and show progress.',
+    signal: 'Operator-ready',
     tags: ['UIKit', 'REST APIs', 'Push Notifications'],
     systems: ['Role-based flows', 'Show timing', 'Operational lists', 'Push alerts'],
     accent: 'rgba(244,114,182,0.08)',
@@ -142,14 +160,19 @@ export const projects = [
   {
     title: 'CLIQ',
     type: 'Private social graph',
+    context:
+      'A secure invite-only social platform designed for private connection and content sharing with a trust-first experience.',
     description:
       'A secure invite-only social platform designed for private connection and content sharing with a trust-first experience.',
     challenge:
       'Make private connection feel intentional while keeping onboarding and content flows lightweight.',
     decisions:
-      'Designed for secure flows, invite gates, API-driven social state, and a reduced-noise interaction model.',
+      'Used invite gates, API-driven social state, clear access feedback, and a reduced-noise interaction model.',
+    systemDesign:
+      'The graph starts with trust boundaries, then layers content, profile state, and invite recovery on top of those permissions.',
     outcome:
       'A private community surface built around trust, clear access, and low-friction sharing.',
+    signal: 'Trust-first',
     tags: ['Swift', 'REST APIs', 'Secure Flows'],
     systems: ['Invite graph', 'Secure access', 'Content feeds', 'API state'],
     accent: 'rgba(41,151,255,0.08)',
@@ -158,14 +181,19 @@ export const projects = [
   {
     title: 'ChatAI',
     type: 'Localized AI assistant',
+    context:
+      'An Arabic language AI assistant with full Arabic UI support for task management and conversational chat.',
     description:
       'An Arabic language AI assistant with full Arabic UI support for task management and conversational chat.',
     challenge:
       'Deliver an AI product that feels native to Arabic users across layout, task flows, and monetization.',
     decisions:
-      'Handled localization, conversation surfaces, subscription entry points, and app-state clarity around generated output.',
+      'Handled RTL interface rhythm, generated-output states, subscription entry points, and task flows without hiding AI uncertainty.',
+    systemDesign:
+      'Conversation state, task state, localization, and purchase state stay explicit so generated work never feels detached from the app.',
     outcome:
       'A focused assistant experience where AI is packaged as a daily-use utility instead of a generic chat screen.',
+    signal: 'AI workflow',
     tags: ['Localization', 'AI Chat', 'In-App Purchases'],
     systems: ['RTL interface', 'AI chat flows', 'Subscriptions', 'Task state'],
     accent: 'rgba(168,85,247,0.08)',
@@ -174,14 +202,19 @@ export const projects = [
   {
     title: 'WINGR',
     type: 'Realtime social discovery',
+    context:
+      'A dating app focused on better matchmaking and reducing awkward matches through more intentional social discovery.',
     description:
       'A dating app focused on better matchmaking and reducing awkward matches through more intentional social discovery.',
     challenge:
       'Make social discovery feel more deliberate without slowing down the core matching loop.',
     decisions:
       'Balanced realtime interaction, profile state, notification timing, and lightweight decision surfaces.',
+    systemDesign:
+      'Profile updates, match state, and notifications are treated as a single loop so users understand what changed and why.',
     outcome:
       'A mobile dating flow shaped around clearer intent, better rhythm, and less accidental interaction.',
+    signal: 'Live state',
     tags: ['Swift', 'Realtime Features', 'Mobile UX'],
     systems: ['Match state', 'Realtime events', 'Notifications', 'Profile flows'],
     accent: 'rgba(251,191,36,0.08)',
@@ -190,114 +223,77 @@ export const projects = [
   {
     title: 'MND Moves N Daily',
     type: 'Wellness habit platform',
+    context:
+      'A mobile product built with REST API and Firebase integration to support active daily-use workflows.',
     description:
       'A mobile product built with REST API and Firebase integration to support active daily-use workflows.',
     challenge:
       'Support repeated daily wellness actions without turning the product into another cluttered tracker.',
     decisions:
       'Used Firebase-backed state, REST integrations, and straightforward progress flows optimized for repeat use.',
+    systemDesign:
+      'Daily actions map into a compact sync model with clear progress feedback and resilient Firebase-backed state.',
     outcome:
       'A durable wellness workflow with fast state sync and low cognitive load.',
+    signal: 'System healthy',
     tags: ['Firebase', 'REST APIs', 'Swift'],
     systems: ['Firebase state', 'REST sync', 'Daily workflows', 'Progress loops'],
     accent: 'rgba(16,185,129,0.08)',
     highlight: '#10b981',
   },
-  {
-    title: 'Fettle',
-    type: 'Fitness coaching system',
-    description:
-      'A coaching platform for building workout plans and tracking client progress in a structured mobile experience.',
-    challenge:
-      'Give coaches and clients a shared system for plans, progress, and accountability.',
-    decisions:
-      'Structured workout data, client progress surfaces, and repeated-use flows around plan visibility.',
-    outcome:
-      'A more organized coaching experience that keeps training context accessible on mobile.',
-    tags: ['Fitness', 'Client Progress', 'iOS'],
-    systems: ['Workout plans', 'Client state', 'Progress views', 'Coach workflows'],
-    accent: 'rgba(239,68,68,0.08)',
-    highlight: '#ef4444',
-  },
-  {
-    title: 'STUDUE',
-    type: 'Education marketplace',
-    description:
-      'An all-in-one study app with notes, book summaries, tutoring, and a peer-to-peer student marketplace.',
-    challenge:
-      'Combine study content, tutoring, and marketplace behavior without losing navigational clarity.',
-    decisions:
-      'Separated learning surfaces, marketplace state, Firebase-backed flows, and API-driven content areas.',
-    outcome:
-      'A broader student platform with multiple product loops kept inside one coherent mobile structure.',
-    tags: ['Firebase', 'REST APIs', 'Marketplace'],
-    systems: ['Marketplace flows', 'Tutor state', 'Content modules', 'Firebase'],
-    accent: 'rgba(59,130,246,0.08)',
-    highlight: '#3b82f6',
-  },
-  {
-    title: 'Bookbag',
-    type: 'School communication layer',
-    description:
-      'A school app for parents with events, homework, and notices, including role-based posting workflows.',
-    challenge:
-      'Make school communication reliable for parents while supporting staff publishing permissions.',
-    decisions:
-      'Built around role-based posting, notices, homework state, and predictable event visibility.',
-    outcome:
-      'A practical school-to-parent communication surface designed for repeated daily checking.',
-    tags: ['Swift', 'Xcode', 'Role-Based Access'],
-    systems: ['Role access', 'Events', 'Homework', 'Notices'],
-    accent: 'rgba(14,165,233,0.08)',
-    highlight: '#0ea5e9',
-  },
 ];
 
 export const coreSkills = [
-  { name: 'Swift', level: 95, desc: 'Primary language for native iOS development' },
-  { name: 'UIKit', level: 92, desc: 'Production UI architecture and custom interfaces' },
-  { name: 'Xcode', level: 92, desc: 'Day-to-day development, debugging, and shipping' },
-  { name: 'Combine', level: 84, desc: 'Reactive state and event handling in iOS apps' },
-  { name: 'Swift Concurrency', level: 78, desc: 'async/await, actors, and structured concurrency' },
-  { name: 'Firebase', level: 86, desc: 'Realtime features, auth, and backend-connected workflows' },
-  { name: 'BLE Integration', level: 82, desc: 'Sensor connectivity, pairing, and live data handling' },
+  { name: 'Swift + UIKit', level: 95, desc: 'Native architecture, custom surfaces, debugging, and shipping' },
+  { name: 'SwiftUI + Combine', level: 86, desc: 'Modern interface state, reactive flows, and mixed-stack delivery' },
+  { name: 'Realtime Integrations', level: 84, desc: 'BLE, sockets, Firebase, connection state, and recovery paths' },
+  { name: 'Release Systems', level: 82, desc: 'App Store delivery, subscriptions, QA loops, and operational readiness' },
+  { name: 'AI-assisted Workflow', level: 80, desc: 'Spec shaping, code review, test matrices, and implementation leverage' },
 ];
 
 export const skillCategories = [
   {
-    label: 'iOS Stack',
-    items: ['Swift', 'UIKit', 'SwiftUI', 'Xcode', 'CocoaPods', 'MVC', 'Combine', 'async/await', 'GCD'],
+    label: 'Native Surface',
+    items: ['Swift', 'UIKit', 'SwiftUI', 'Xcode', 'Combine', 'async/await'],
   },
   {
-    label: 'Backend & Device',
-    items: [
-      'RESTful APIs',
-      'JSON Parsing',
-      'Firebase',
-      'Realtime Database',
-      'BLE',
-      'Socket Communication',
-    ],
+    label: 'System Interfaces',
+    items: ['REST APIs', 'Firebase', 'Socket Communication', 'BLE', 'HealthKit', 'Push Notifications'],
   },
   {
-    label: 'Shipping & Product',
-    items: [
-      'Push Notifications',
-      'In-App Purchases',
-      'App Store Deployment',
-      'Test-Driven Development',
-      'Agile Development',
-      'Product Thinking',
-    ],
+    label: 'Product Delivery',
+    items: ['In-App Purchases', 'App Store Deployment', 'TDD', 'Agile Delivery', 'Product Thinking', 'AI Review'],
+  },
+];
+
+export const buildJournal = [
+  {
+    date: 'Operator Log 01',
+    title: 'Realtime UI is a trust problem before it is a data problem.',
+    body:
+      'Live systems need visible connection state, graceful recovery, and interfaces that tell users what is happening without making them manage the machine.',
+    signal: 'Realtime-safe',
   },
   {
-    label: 'Professional Skills',
-    items: [
-      'Problem-Solving & Debugging',
-      'Communication & Collaboration',
-      'Adaptability',
-      'Continuous Learning',
-    ],
+    date: 'Operator Log 02',
+    title: 'AI speeds up execution only when the architecture is already legible.',
+    body:
+      'I use AI to pressure-test flows, generate edge-case matrices, and inspect implementation paths, but the system boundaries stay human-owned.',
+    signal: 'AI-native',
+  },
+  {
+    date: 'Operator Log 03',
+    title: 'Release quality starts before the feature is visually complete.',
+    body:
+      'Subscriptions, permissions, networking, empty states, and App Store behavior are part of the feature shape, not cleanup after polish.',
+    signal: 'Release-aware',
+  },
+  {
+    date: 'Operator Log 04',
+    title: 'Native polish is mostly rhythm.',
+    body:
+      'A mobile product feels premium when loading, motion, haptics, feedback, and state transitions land with the same quiet timing.',
+    signal: 'Native-first',
   },
 ];
 

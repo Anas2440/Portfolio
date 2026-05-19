@@ -1,103 +1,119 @@
-import { ArrowUpRight, Tag } from 'lucide-react';
+import { ArrowUpRight, CircuitBoard, Layers3, Target } from 'lucide-react';
 import Reveal from '../Reveal';
 import { projects } from '../../data/resumeData';
 
 const Projects = () => {
   return (
-    <section id="projects" className="relative py-28">
-      <div className="orb right-0 top-24 h-[560px] w-[560px] translate-x-1/3 bg-[#f4c46c]/[0.05]" />
+    <section id="projects" className="content-section relative py-28">
+      <div className="orb right-[-14rem] top-24 h-[520px] w-[520px] bg-[#f4c46c]/[0.04]" />
 
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="world-shell glass-card noise p-8 md:p-10 lg:p-12">
-          <Reveal className="mb-16">
-            <p className="section-label mb-4">Selected Work</p>
-            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-2xl">
-                <h2 className="font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.98] tracking-tight">
-                  Spaces I’ve built for other people to live inside.
-                </h2>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-subdued">
-                  From private communities to fashion operations and AI interfaces, these projects were
-                  built to feel useful, tactile, and emotionally clear.
-                </p>
-              </div>
-              <div className="video-panel max-w-sm rounded-[26px] border border-white/10 px-5 py-4">
-                <div className="text-[10px] uppercase tracking-[0.22em] text-[#f4c46c]">Project Mood</div>
-                <p className="mt-3 text-sm leading-relaxed text-white/80">
-                  Clean flows, fast interactions, and surfaces that feel calm under pressure.
-                </p>
-              </div>
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
+        <Reveal className="mb-16">
+          <p className="section-label mb-4">Selected Engineering Work</p>
+          <div className="grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+            <div>
+              <h2 className="font-display max-w-3xl text-[clamp(2.35rem,5vw,4.4rem)] leading-[1.02] tracking-normal">
+                Shipped mobile systems with product pressure behind them.
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-subdued">
+                These are not decorative portfolio tiles. Each project represents a system of decisions:
+                product constraints, state design, integrations, release readiness, and interface feel.
+              </p>
             </div>
-          </Reveal>
+            <div className="rounded-[24px] border border-white/[0.08] bg-[#0b1320]/70 p-6">
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#f4c46c]">
+                <CircuitBoard className="h-4 w-4" />
+                Engineering signal
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-white/70">
+                Realtime data, native UI architecture, backend sync, device connectivity, subscriptions,
+                and operational workflows built for daily product use.
+              </p>
+            </div>
+          </div>
+        </Reveal>
 
-          <hr className="divider mb-16" />
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <Reveal key={project.title} delay={(index % 4) * 60}>
+              <article
+                className="project-card group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-white/[0.075] bg-white/[0.032] p-7"
+                data-cameo-signal
+              >
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-80"
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${project.highlight}, transparent)`,
+                  }}
+                />
+                <div
+                  className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full opacity-60 blur-2xl"
+                  style={{ background: project.accent.replace('0.08', '0.28') }}
+                />
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {projects.map((project, index) => (
-              <Reveal key={project.title} delay={index * 80}>
-                <article
-                  className="project-card group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-white/7 bg-white/[0.03]"
-                  data-cursor-hover
-                >
-                  <div
-                    className="project-glow absolute inset-0 rounded-[20px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                    style={{
-                      background: `radial-gradient(360px circle at top right, ${project.accent.replace('0.08', '0.22')}, transparent 58%)`,
-                    }}
-                  />
-
-                  <div
-                    className="pointer-events-none absolute left-0 right-0 top-0 h-[2px] opacity-70"
-                    style={{
-                      background: `linear-gradient(90deg, ${project.highlight}00, ${project.highlight}, ${project.highlight}00)`,
-                    }}
-                  />
-
-                  <div className="relative z-10 flex h-full flex-col p-8">
-                    <div className="mb-5 flex items-center justify-between gap-4">
+                <div className="relative z-10 flex h-full flex-col">
+                  <div className="mb-6 flex items-start justify-between gap-4">
+                    <div>
                       <span
-                        className="rounded-md px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em]"
+                        className="inline-flex rounded-full px-3 py-1 text-[11px] font-semibold uppercase"
                         style={{
                           color: project.highlight,
                           background: `${project.highlight}18`,
+                          border: `1px solid ${project.highlight}2f`,
                         }}
                       >
                         {project.type}
                       </span>
-                      <a href="#contact" className="flex min-h-[44px] items-center gap-1 text-xs font-semibold" style={{ color: project.highlight }}>
-                        Case Study <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                      <h3 className="mt-4 text-2xl font-semibold leading-tight text-white/92">
+                        {project.title}
+                      </h3>
                     </div>
+                    <a
+                      href="#contact"
+                      className="flex min-h-[44px] shrink-0 items-center gap-1 text-sm font-semibold text-white/58 transition-colors duration-200 hover:text-white"
+                    >
+                      Discuss <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </div>
 
-                    <h3 className="mb-3 text-[1.35rem] font-bold tracking-tight text-white/88 transition-colors duration-200 group-hover:text-white">
-                      {project.title}
-                    </h3>
+                  <p className="text-sm leading-[1.8] text-subdued">{project.description}</p>
 
-                    <p className="mb-7 flex-1 text-sm leading-[1.75] text-muted">
-                      {project.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium"
-                          style={{
-                            background: 'rgba(255,255,255,0.06)',
-                            border: '1px solid rgba(255,255,255,0.08)',
-                            color: 'rgba(255,255,255,0.5)',
-                          }}
-                        >
-                          <Tag className="h-2.5 w-2.5" />
-                          {tag}
-                        </span>
-                      ))}
+                  <div className="mt-7 grid gap-4">
+                    <div className="flex gap-3">
+                      <Target className="mt-0.5 h-4 w-4 shrink-0" style={{ color: project.highlight }} />
+                      <div>
+                        <div className="text-xs font-semibold uppercase text-white/45">Challenge</div>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{project.challenge}</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-3">
+                      <Layers3 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: project.highlight }} />
+                      <div>
+                        <div className="text-xs font-semibold uppercase text-white/45">Engineering decisions</div>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{project.decisions}</p>
+                      </div>
                     </div>
                   </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+
+                  <div className="mt-7 rounded-2xl border border-white/[0.07] bg-[#07101b]/72 p-4">
+                    <div className="text-xs font-semibold uppercase text-white/45">Product outcome</div>
+                    <p className="mt-2 text-sm leading-relaxed text-white/72">{project.outcome}</p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {project.systems.map((system) => (
+                      <span
+                        key={system}
+                        className="rounded-full border border-white/[0.08] bg-white/[0.045] px-3 py-1.5 text-[11px] font-medium text-white/58"
+                      >
+                        {system}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

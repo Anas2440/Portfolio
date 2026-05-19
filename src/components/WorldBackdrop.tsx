@@ -1,6 +1,6 @@
 const beams = [
   {
-    className: 'top-[8%] left-[-8%] h-[24rem] w-[38rem]',
+    className: 'top-[8%] left-[-8%] h-[22rem] w-[34rem]',
     background:
       'linear-gradient(135deg, rgba(244,196,108,0.16), rgba(120,196,255,0.02) 68%)',
     rotate: -12,
@@ -8,7 +8,7 @@ const beams = [
     delay: '0s',
   },
   {
-    className: 'top-[36%] right-[-10%] h-[28rem] w-[42rem]',
+    className: 'top-[36%] right-[-10%] h-[24rem] w-[36rem]',
     background:
       'linear-gradient(215deg, rgba(120,196,255,0.18), rgba(255,255,255,0.02) 70%)',
     rotate: 14,
@@ -16,7 +16,7 @@ const beams = [
     delay: '1.2s',
   },
   {
-    className: 'bottom-[4%] left-[10%] h-[18rem] w-[28rem]',
+    className: 'bottom-[4%] left-[10%] h-[16rem] w-[24rem]',
     background:
       'linear-gradient(135deg, rgba(72,134,255,0.14), rgba(244,196,108,0.03) 72%)',
     rotate: 4,
@@ -26,7 +26,7 @@ const beams = [
 ];
 
 const WorldBackdrop = () => (
-  <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden>
+  <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
     <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.03),transparent_22%),linear-gradient(180deg,rgba(4,8,14,0.12),rgba(3,6,12,0.4))]" />
 
     <div
@@ -42,7 +42,7 @@ const WorldBackdrop = () => (
     {beams.map((beam, index) => (
       <div
         key={beam.className}
-        className={`ambient-beam absolute rounded-[999px] blur-3xl ${beam.className}`}
+        className={`ambient-beam absolute rounded-[999px] blur-2xl ${beam.className}`}
         style={{
           background: beam.background,
           transform: `rotate(${beam.rotate}deg)`,
@@ -57,7 +57,7 @@ const WorldBackdrop = () => (
     <div className="ambient-line ambient-line-bottom absolute inset-x-0 bottom-[18%] h-px bg-gradient-to-r from-transparent via-[#9ed1ff]/28 to-transparent" />
 
     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_55%,rgba(2,5,10,0.55)_100%)]" />
-    <div className="noise absolute inset-0 opacity-25" />
+    <div className="noise absolute inset-0 opacity-15" />
   </div>
 );
 

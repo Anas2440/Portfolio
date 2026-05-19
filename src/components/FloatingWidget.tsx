@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, Linkedin, Mail, MessageCircle, X } from 'lucide-react';
 import resumePdf from '../../AnasParekh.pdf';
+import { profile } from '../data/resumeData';
 
 const FloatingWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,13 +16,13 @@ const FloatingWidget = () => {
     {
       icon: Mail,
       label: 'Email Me',
-      href: 'mailto:anasparekh5@gmail.com',
+      href: `mailto:${profile.email}`,
       color: 'linear-gradient(135deg, rgba(120,196,255,0.95), rgba(70,134,255,0.95))',
     },
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/anas-parekh-a6ab40242',
+      href: profile.linkedin,
       color: 'linear-gradient(135deg, rgba(52,108,255,0.95), rgba(34,66,158,0.95))',
     },
   ];
@@ -39,10 +40,10 @@ const FloatingWidget = () => {
             href={action.href}
             target={action.href.startsWith('http') ? '_blank' : undefined}
             rel={action.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            className="flex min-h-[44px] items-center space-x-3 rounded-full px-4 py-3 text-white shadow-lg transition-all duration-200 hover:translate-y-[-1px] hover:shadow-xl"
+            className="flex min-h-[44px] items-center space-x-3 rounded-full px-4 py-3 text-white transition-all duration-200 hover:translate-y-[-1px]"
             style={{
               background: action.color,
-              boxShadow: '0 16px 40px rgba(0,0,0,0.24)',
+              boxShadow: '0 12px 28px rgba(0,0,0,0.22)',
               transitionDelay: isOpen ? `${index * 40}ms` : '0ms',
             }}
           >
@@ -54,8 +55,8 @@ const FloatingWidget = () => {
 
       <button
         onClick={() => setIsOpen((current) => !current)}
-        className="video-panel flex h-14 w-14 items-center justify-center rounded-full border border-white/12 text-white transition-transform duration-200 hover:scale-[1.04]"
-        style={{ boxShadow: '0 18px 48px rgba(0,0,0,0.28)' }}
+        className="flex h-14 w-14 items-center justify-center rounded-full border border-white/12 bg-[#0b1320]/90 text-white transition-transform duration-200 hover:scale-[1.04]"
+        style={{ boxShadow: '0 14px 36px rgba(0,0,0,0.24)' }}
         aria-expanded={isOpen}
         aria-label="Toggle quick actions"
       >

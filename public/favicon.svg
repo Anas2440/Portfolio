@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Anas Parekh">
+  <rect width="64" height="64" rx="16" fill="#070b12"/>
+  <path d="M18 45 31.6 15h4.8L50 45h-6.2l-2.9-7H27l-2.9 7H18Zm11.1-12h9.8L34 21.3 29.1 33Z" fill="#f4c46c"/>
+  <path d="M18 49h32" stroke="#78c4ff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</svg>

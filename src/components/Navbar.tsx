@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Download, Menu, X } from 'lucide-react';
 import resumePdf from '../../AnasParekh.pdf';
 
 const navItems = [
-  { label: 'Experience', href: '#about' },
+  { label: 'Build OS', href: '#build' },
   { label: 'Work', href: '#projects' },
-  { label: 'Expertise', href: '#skills' },
+  { label: 'Stack', href: '#skills' },
+  { label: 'Experience', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -41,11 +42,11 @@ const Navbar = () => {
     setMobileOpen(false);
 
     if (href === '#') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0 });
       return;
     }
 
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector(href)?.scrollIntoView({ block: 'start' });
   };
 
   return (
@@ -53,9 +54,9 @@ const Navbar = () => {
       <header
         className="fixed left-0 right-0 top-0 z-50 transition-all duration-200"
         style={{
-          background: scrolled ? 'rgba(8,16,28,0.52)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(22px) saturate(1.35)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(22px) saturate(1.35)' : 'none',
+          background: scrolled ? 'rgba(7,12,20,0.82)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(10px) saturate(1.12)' : 'none',
+          WebkitBackdropFilter: scrolled ? 'blur(10px) saturate(1.12)' : 'none',
           borderBottom: scrolled ? '1px solid rgba(255,255,255,0.07)' : '1px solid transparent',
         }}
       >
@@ -63,7 +64,7 @@ const Navbar = () => {
           <a
             href="#"
             onClick={(event) => scrollTo(event, '#')}
-            className="flex min-h-[44px] items-center text-[15px] font-semibold tracking-tight text-white/90 transition-colors duration-200 hover:text-white"
+            className="flex min-h-[44px] items-center text-[15px] font-semibold tracking-normal text-white/90 transition-colors duration-200 hover:text-white"
           >
             Anas <span className="ml-1 text-[#f4c46c]">Parekh</span>
           </a>
@@ -87,13 +88,13 @@ const Navbar = () => {
               download="AnasParekh.pdf"
               className="hidden min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-200 md:inline-flex"
               style={{
-                background: 'linear-gradient(135deg, rgba(244,196,108,0.16), rgba(255,255,255,0.05))',
+                background: 'rgba(244,196,108,0.12)',
                 border: '1px solid rgba(244,196,108,0.22)',
                 color: 'rgba(255,248,232,0.92)',
-                boxShadow: '0 12px 30px rgba(244,196,108,0.12)',
               }}
             >
-              Résumé ↓
+              <Download className="h-3.5 w-3.5" />
+              Resume
             </a>
 
             <button
@@ -113,9 +114,9 @@ const Navbar = () => {
           mobileOpen ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
         }`}
         style={{
-          background: mobileOpen ? 'rgba(8,16,28,0.86)' : 'transparent',
-          backdropFilter: mobileOpen ? 'blur(22px)' : 'none',
-          WebkitBackdropFilter: mobileOpen ? 'blur(22px)' : 'none',
+          background: mobileOpen ? 'rgba(7,12,20,0.92)' : 'transparent',
+          backdropFilter: mobileOpen ? 'blur(10px)' : 'none',
+          WebkitBackdropFilter: mobileOpen ? 'blur(10px)' : 'none',
           borderBottom: mobileOpen ? '1px solid rgba(255,255,255,0.07)' : '1px solid transparent',
         }}
       >

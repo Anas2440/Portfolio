@@ -1,15 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
 
+let motionQuery: MediaQueryList | null = null;
+let reducedMotion = false;
+const motionSubscribers = new Set<(value: boolean) => void>();
+
+const ensureMotionQuery = () => {
+  if (motionQuery || typeof window === 'undefined') return;
+
+  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  reducedMotion = motionQuery.matches;
+
+  const update = () => {
+    reducedMotion = Boolean(motionQuery?.matches);
+    motionSubscribers.forEach((subscriber) => subscriber(reducedMotion));
+  };
+
+  motionQuery.addEventListener('change', update);
+};
+
 export const usePrefersReducedMotion = () => {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setPrefersReducedMotion(mediaQuery.matches);
-
-    update();
-    mediaQuery.addEventListener('change', update);
-    return () => mediaQuery.removeEventListener('change', update);
+    ensureMotionQuery();
+    setPrefersReducedMotion(reducedMotion);
+    motionSubscribers.add(setPrefersReducedMotion);
+    return () => {
+      motionSubscribers.delete(setPrefersReducedMotion);
+    };
   }, []);
 
   return prefersReducedMotion;

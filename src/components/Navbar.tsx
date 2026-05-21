@@ -1,16 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Download, Menu, X } from 'lucide-react';
+import { FileDown, Menu, Radio, X } from 'lucide-react';
 import resumePdf from '../../AnasParekh.pdf';
 import { scrollToAnchor } from '../utils/scrollToAnchor';
+import { scenes } from '../data/resumeData';
 
-const navItems = [
-  { label: 'Build OS', href: '#build' },
-  { label: 'Work', href: '#projects' },
-  { label: 'Stack', href: '#skills' },
-  { label: 'Journal', href: '#journal' },
-  { label: 'Experience', href: '#about' },
-  { label: 'Contact', href: '#contact' },
-];
+const navItems = scenes.filter((scene) => scene.id !== 'boot');
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -60,18 +54,22 @@ const Navbar = () => {
           <a
             href="#"
             onClick={(event) => scrollTo(event, '#')}
-            className="flex min-h-[44px] items-center text-[15px] font-semibold tracking-normal text-white/90 transition-colors duration-200 hover:text-white"
+            className="flex min-h-[44px] items-center gap-3 text-[12px] font-semibold uppercase tracking-normal text-white/86 transition-colors duration-200 hover:text-white"
           >
-            Anas <span className="ml-1 text-[#f4c46c]">Parekh</span>
+            <span className="relative flex h-7 w-7 items-center justify-center border border-white/[0.12] bg-white/[0.04]">
+              <span className="absolute h-1.5 w-1.5 rounded-full bg-[#cfe8ff] shadow-[0_0_16px_rgba(120,196,255,0.75)]" />
+              <Radio className="h-3.5 w-3.5 text-[#d7b56d]" />
+            </span>
+            <span>AP / RT.OS</span>
           </a>
 
           <div className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => (
               <a
-                key={item.label}
-                href={item.href}
-                onClick={(event) => scrollTo(event, item.href)}
-                className="flex min-h-[44px] items-center rounded-full px-3.5 py-2 text-[13.5px] font-medium text-muted transition-colors duration-200 hover:bg-white/[0.05] hover:text-white"
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(event) => scrollTo(event, `#${item.id}`)}
+                className="flex min-h-[44px] items-center px-3 py-2 text-[11px] font-semibold uppercase tracking-normal text-white/46 transition-colors duration-200 hover:bg-white/[0.045] hover:text-white"
               >
                 {item.label}
               </a>
@@ -82,20 +80,19 @@ const Navbar = () => {
             <a
               href={resumePdf}
               download="AnasParekh.pdf"
-              className="hidden min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-200 md:inline-flex"
+              className="hidden min-h-[44px] items-center gap-1.5 border border-[#d7b56d]/25 bg-[#d7b56d]/10 px-4 py-2 text-[12px] font-semibold uppercase tracking-normal text-[#f4dfaa] transition-all duration-200 hover:bg-[#d7b56d]/15 md:inline-flex"
               style={{
-                background: 'rgba(244,196,108,0.12)',
-                border: '1px solid rgba(244,196,108,0.22)',
-                color: 'rgba(255,248,232,0.92)',
+                borderRadius: 8,
               }}
             >
-              <Download className="h-3.5 w-3.5" />
-              Resume
+              <FileDown className="h-3.5 w-3.5" />
+              Dossier
             </a>
 
             <button
               onClick={() => setMobileOpen((current) => !current)}
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-white/70 transition-all duration-200 hover:bg-white/[0.07] hover:text-white md:hidden"
+              className="flex h-11 w-11 items-center justify-center border border-white/[0.08] text-white/70 transition-all duration-200 hover:bg-white/[0.07] hover:text-white md:hidden"
+              style={{ borderRadius: 8 }}
               aria-expanded={mobileOpen}
               aria-label="Toggle navigation menu"
             >
@@ -110,30 +107,32 @@ const Navbar = () => {
           mobileOpen ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
         }`}
         style={{
-          background: mobileOpen ? 'rgba(7,12,20,0.92)' : 'transparent',
-          backdropFilter: mobileOpen ? 'blur(10px)' : 'none',
-          WebkitBackdropFilter: mobileOpen ? 'blur(10px)' : 'none',
+          background: mobileOpen ? 'linear-gradient(180deg, rgba(5,8,14,0.985), rgba(5,8,14,0.955))' : 'transparent',
+          backdropFilter: mobileOpen ? 'blur(14px) saturate(1.12)' : 'none',
+          WebkitBackdropFilter: mobileOpen ? 'blur(14px) saturate(1.12)' : 'none',
           borderBottom: mobileOpen ? '1px solid rgba(255,255,255,0.07)' : '1px solid transparent',
         }}
       >
         <div className="py-3">
           {navItems.map((item) => (
             <a
-              key={item.label}
-              href={item.href}
-              onClick={(event) => scrollTo(event, item.href)}
-              className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/70 transition-all duration-200 hover:bg-white/[0.05] hover:text-white"
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(event) => scrollTo(event, `#${item.id}`)}
+              className="flex min-h-[44px] items-center justify-between border-b border-white/[0.055] px-2 py-3 text-xs font-semibold uppercase tracking-normal text-white/64 transition-all duration-200 hover:bg-white/[0.04] hover:text-white"
             >
-              {item.label}
+              <span>{item.label}</span>
+              <span className="text-white/30">{item.state}</span>
             </a>
           ))}
           <div className="mt-3 border-t border-white/[0.06] pt-3">
             <a
               href={resumePdf}
               download="AnasParekh.pdf"
-              className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/[0.09] bg-white/[0.07] py-2.5 text-sm font-semibold text-white/80"
+              className="flex min-h-[44px] items-center justify-center gap-2 border border-white/[0.09] bg-white/[0.07] py-2.5 text-sm font-semibold text-white/80"
+              style={{ borderRadius: 8 }}
             >
-              Download Résumé
+              Download dossier
             </a>
           </div>
         </div>

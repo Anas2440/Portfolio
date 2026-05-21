@@ -1,64 +1,57 @@
-const beams = [
-  {
-    className: 'top-[8%] left-[-8%] h-[22rem] w-[34rem]',
-    background:
-      'linear-gradient(135deg, rgba(244,196,108,0.16), rgba(120,196,255,0.02) 68%)',
-    rotate: -12,
-    duration: '16s',
-    delay: '0s',
-  },
-  {
-    className: 'top-[36%] right-[-10%] h-[24rem] w-[36rem]',
-    background:
-      'linear-gradient(215deg, rgba(120,196,255,0.18), rgba(255,255,255,0.02) 70%)',
-    rotate: 14,
-    duration: '21s',
-    delay: '1.2s',
-  },
-  {
-    className: 'bottom-[4%] left-[10%] h-[16rem] w-[24rem]',
-    background:
-      'linear-gradient(135deg, rgba(72,134,255,0.14), rgba(244,196,108,0.03) 72%)',
-    rotate: 4,
-    duration: '14s',
-    delay: '0.8s',
-  },
-];
+import { useEffect, useRef } from 'react';
 
-const WorldBackdrop = () => (
-  <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.03),transparent_22%),linear-gradient(180deg,rgba(4,8,14,0.12),rgba(3,6,12,0.4))]" />
+const WorldBackdrop = () => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
-    <div
-      className="absolute inset-0 opacity-40"
-      style={{
-        backgroundImage:
-          'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
-        backgroundSize: '80px 80px',
-        maskImage: 'radial-gradient(circle at center, black 20%, transparent 78%)',
-      }}
-    />
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
 
-    {beams.map((beam, index) => (
-      <div
-        key={beam.className}
-        className={`ambient-beam absolute hidden rounded-[999px] blur-2xl md:block ${beam.className}`}
-        style={{
-          background: beam.background,
-          transform: `rotate(${beam.rotate}deg)`,
-          animationDuration: beam.duration,
-          animationDelay: beam.delay,
-          ['--beam-offset' as string]: index % 2 === 0 ? '28px' : '-24px',
-        }}
-      />
-    ))}
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame = 0;
 
-    <div className="ambient-line ambient-line-top absolute inset-x-0 top-[14%] hidden h-px bg-gradient-to-r from-transparent via-[#f4c46c]/35 to-transparent md:block" />
-    <div className="ambient-line ambient-line-bottom absolute inset-x-0 bottom-[18%] hidden h-px bg-gradient-to-r from-transparent via-[#9ed1ff]/28 to-transparent md:block" />
+    const update = () => {
+      frame = 0;
+      const height = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const depth = Math.min(1, Math.max(0, window.scrollY / height));
+      root.style.setProperty('--scroll-depth', depth.toFixed(3));
+    };
 
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_55%,rgba(2,5,10,0.55)_100%)]" />
-    <div className="noise absolute inset-0 opacity-15" />
-  </div>
-);
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (reduceMotion) return;
+      const x = event.clientX / Math.max(1, window.innerWidth);
+      const y = event.clientY / Math.max(1, window.innerHeight);
+      root.style.setProperty('--pointer-x', x.toFixed(3));
+      root.style.setProperty('--pointer-y', y.toFixed(3));
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pointermove', onPointerMove);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div ref={rootRef} className="world-backdrop pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
+      <div className="world-atmosphere absolute inset-0" />
+      <div className="world-depth-grid absolute inset-x-[-10%] top-[-8%] h-[72vh]" />
+      <div className="world-horizon absolute left-1/2 top-[38%] h-px w-[86vw] -translate-x-1/2" />
+      <div className="world-sweep absolute left-[-20%] top-[18%] h-[1px] w-[140vw]" />
+      <div className="world-scan absolute inset-x-0 top-[64%] h-px" />
+      <div className="world-vignette absolute inset-0" />
+      <div className="noise absolute inset-0 opacity-10" />
+    </div>
+  );
+};
 
 export default WorldBackdrop;

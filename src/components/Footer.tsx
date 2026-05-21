@@ -1,27 +1,19 @@
-import React from 'react';
-import { Linkedin, Mail, Radio } from 'lucide-react';
+import { Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data/resumeData';
 
 const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer
-      className="relative py-10"
-      style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
-    >
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+    <footer className="relative border-t border-[#f7efe2]/[0.06] py-10 text-[#f7efe2]">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12 xl:px-14">
+        <div>
+          <p className="text-sm font-semibold text-[#f7efe2]/78">Anas Parekh</p>
+          <p className="mt-1 text-sm text-[#f7efe2]/42">iOS product engineering, native craft, and calm delivery.</p>
+        </div>
 
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-col items-center justify-between gap-6 border border-white/[0.07] bg-white/[0.025] px-6 py-7 sm:flex-row">
-        <span className="flex items-center gap-3 text-[12px] font-semibold uppercase text-white/58">
-          <Radio className="h-4 w-4 text-[#d7b56d]" />
-          AP / Realtime OS
-          <span className="hidden font-normal normal-case text-white/38 md:inline">human behind the machine</span>
-        </span>
-
-        <span className="text-xs text-muted order-3 sm:order-none">
-          © {year} {profile.location}
+        <span className="text-sm text-[#f7efe2]/42">
+          © {year} · {profile.location}
         </span>
 
         <div className="flex items-center gap-2">
@@ -35,12 +27,11 @@ const Footer = () => {
               target={href.startsWith('http') ? '_blank' : undefined}
               rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
               aria-label={label}
-              className="w-8 h-8 flex items-center justify-center border border-white/[0.06] text-muted hover:text-white hover:bg-white/[0.08] transition-all"
+              className="flex h-10 w-10 items-center justify-center text-[#f7efe2]/50 transition-colors duration-200 hover:text-[#fffaf1]"
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className="h-4 w-4" />
             </a>
           ))}
-        </div>
         </div>
       </div>
     </footer>

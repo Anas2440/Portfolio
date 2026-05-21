@@ -1,116 +1,91 @@
 export const profile = {
   name: 'Anas Parekh',
-  title: 'AI-native iOS Product Engineer',
+  title: 'iOS Product Engineer',
   email: 'anasparekh5@gmail.com',
   phone: '+91 75738 12404',
   location: 'Ahmedabad, Gujarat, India',
   linkedin: 'https://linkedin.com/in/anasparekh',
   website: 'https://anasparekh.netlify.app',
   summary:
-    'AI-native iOS product engineer building realtime mobile systems, native interfaces, and emotionally polished digital experiences.',
+    'iOS product engineer building native systems, calm interfaces, and digital products that feel considered at every edge.',
   focus:
-    'Focused on product-grade mobile architecture, realtime state, device integrations, and calm execution from prototype to App Store release.',
+    'Focused on product-grade mobile architecture, realtime state, device integrations, and careful execution from prototype to App Store release.',
 };
 
-export const stats = [
-  { value: '10+', label: 'Apps Shipped', signal: 'Release-aware' },
-  { value: '100K+', label: 'Downloads Influenced', signal: 'Product use' },
-  { value: '3+', label: 'Years in iOS', signal: 'Native-first' },
-  { value: '24/7', label: 'Realtime Systems', signal: 'Stable state' },
-];
-
-export const signalStates = [
-  'OBSERVING',
-  'STABLE',
-  'SIGNAL FOUND',
-  'ANALYZING',
-  'MONITORING',
-  'EXECUTING',
-  'CALIBRATED',
-  'ONLINE',
-];
-
 export const scenes = [
-  { id: 'boot', label: 'BOOT', state: 'ONLINE' },
-  { id: 'architecture', label: 'DOCTRINE', state: 'CALIBRATED' },
-  { id: 'nodes', label: 'NODES', state: 'SIGNAL FOUND' },
-  { id: 'telemetry', label: 'TELEMETRY', state: 'MONITORING' },
-  { id: 'journal', label: 'LOGS', state: 'ANALYZING' },
-  { id: 'timeline', label: 'TRACE', state: 'STABLE' },
-  { id: 'contact', label: 'CHANNEL', state: 'EXECUTING' },
-];
-
-export const bootSignals = [
-  'Realtime interface layer',
-  'Native iOS execution',
-  'AI-assisted system design',
-  'Human product judgment',
+  { id: 'boot', label: 'Opening', state: 'Intrigue' },
+  { id: 'nodes', label: 'Work', state: 'Admiration' },
+  { id: 'architecture', label: 'Capability', state: 'Trust' },
+  { id: 'capability', label: 'Craft range', state: 'Depth' },
+  { id: 'journal', label: 'Notes', state: 'Intelligence' },
+  { id: 'timeline', label: 'Story', state: 'Credibility' },
+  { id: 'contact', label: 'Contact', state: 'Clarity' },
 ];
 
 export const principles = [
   {
-    label: 'Systems before screens',
-    title: 'Architecture that keeps product velocity calm.',
+    label: 'Product execution',
+    title: 'Shape the problem before shaping the screen.',
     body:
-      'I start by clarifying state, data boundaries, offline behavior, access rules, and integration risk before polishing the interface.',
+      'I clarify user states, constraints, release risk, and product intent before the interface becomes visually resolved.',
   },
   {
-    label: 'Native-first interaction',
-    title: 'Interfaces that feel right in the hand.',
+    label: 'Native detail',
+    title: 'Make the product feel right in the hand.',
     body:
       'UIKit, SwiftUI, haptics, accessibility, and motion are treated as product infrastructure, not decoration added at the end.',
   },
   {
-    label: 'Realtime reliability',
-    title: 'Live data without fragile user experience.',
+    label: 'Realtime systems',
+    title: 'Keep live behavior legible and calm.',
     body:
       'BLE streams, sockets, Firebase, and REST flows need predictable connection state, retry paths, threading discipline, and clear UI feedback.',
   },
   {
-    label: 'AI as leverage',
-    title: 'Faster iteration with stronger engineering judgment.',
+    label: 'Release discipline',
+    title: 'Treat shipping as part of the feature.',
     body:
-      'I use AI to accelerate code review, exploration, test scaffolding, refactors, and product iteration while keeping architecture decisions human-owned.',
+      'Subscriptions, QA paths, App Store behavior, support posture, and edge cases shape the work from the beginning.',
   },
 ];
 
 export const systemLayers = [
   {
-    code: 'LAYER_01',
-    title: 'State Before Surface',
+    code: '01',
+    title: 'Architecture clarity',
     body:
-      'Map connection state, permissions, failure paths, and recovery before the interface becomes beautiful.',
-    telemetry: 'Architecture locked',
+      'State, permissions, persistence, and failure paths are made visible early so the product can stay simple on the surface.',
+    note: 'Fewer surprises, clearer tradeoffs.',
   },
   {
-    code: 'LAYER_02',
-    title: 'Realtime Without Panic',
+    code: '02',
+    title: 'Interface sensitivity',
     body:
-      'BLE streams, sockets, Firebase, and REST flows need calm feedback loops instead of noisy loading states.',
-    telemetry: 'Live signal stable',
+      'Motion, loading, haptics, copy, accessibility, and empty states carry trust as much as the feature itself.',
+    note: 'The product feels held together.',
   },
   {
-    code: 'LAYER_03',
-    title: 'AI With Human Ownership',
+    code: '03',
+    title: 'Realtime composure',
     body:
-      'Use AI to accelerate exploration, review, and testing while keeping product judgment and boundaries deliberate.',
-    telemetry: 'Decision loop active',
+      'Live data, sockets, BLE devices, and background work are designed around recovery instead of perfect conditions.',
+    note: 'Users understand what changed and why.',
   },
   {
-    code: 'LAYER_04',
-    title: 'Release As A System',
+    code: '04',
+    title: 'Collaboration maturity',
     body:
-      'Subscriptions, edge cases, QA paths, App Store behavior, and support posture shape the feature from day one.',
-    telemetry: 'Ship path visible',
+      'Product ambiguity becomes scoped decisions, readable implementation, testable flows, and communication that reduces drag.',
+    note: 'Teams can move with confidence.',
   },
 ];
 
 export const buildSystems = [
-  'State models mapped before UI polish',
-  'Concurrency and background work isolated early',
-  'API, socket, and BLE edge cases made visible',
-  'Reusable components shaped by real product flows',
-  'Instrumentation and release readiness treated as part of the feature',
+  'Clarify the product promise before the implementation expands.',
+  'Design native behavior around the moments users actually feel.',
+  'Expose integration risk early enough to make it manageable.',
+  'Keep reusable components grounded in real flows, not abstraction appetite.',
+  'Make release quality a daily habit instead of a final sprint.',
 ];
 
 export const aiWorkflow = [
@@ -166,9 +141,9 @@ export const experiences = [
 
 export const projects = [
   {
-    id: 'NODE_01',
+    id: '01',
     title: 'CalmTrade',
-    nodeTitle: 'Realtime Biometric System',
+    nodeTitle: 'A trading wellness product that turns body signals into product judgment.',
     type: 'Fintech wellness system',
     context:
       'A trading wellness platform for day traders combining biometric data, HealthKit, broker sync, and reflective journaling.',
@@ -182,16 +157,16 @@ export const projects = [
       'Polar SDK and HealthKit feed local state, socket events synchronize trading context, and persistence keeps the recovery path visible.',
     outcome:
       'A product system that connects body signals, trading behavior, and reflective workflows in one native experience.',
-    signal: 'REALTIME-SAFE',
+    signal: 'Realtime biometric product',
     tags: ['CoreData', 'Polar SDK', 'BLE', 'Socket.IO', 'REST APIs', 'SwiftUI'],
     systems: ['Realtime biometrics', 'HealthKit sync', 'Socket state', 'Local persistence'],
     accent: 'rgba(122,196,255,0.08)',
     highlight: '#7ac4ff',
   },
   {
-    id: 'NODE_02',
+    id: '02',
     title: 'First Face',
-    nodeTitle: 'Production Command Layer',
+    nodeTitle: 'A show-day operations app built for pressure, movement, and clarity.',
     type: 'Fashion operations platform',
     context:
       'A mobile command layer for fashion show teams handling casting, fittings, look orders, timing, and production movement.',
@@ -205,16 +180,16 @@ export const projects = [
       'The app treats show data as ordered operational state: roles define access, lists define action, and alerts move changes through the team.',
     outcome:
       'A mobile command layer for teams coordinating people, timing, assets, and show progress.',
-    signal: 'OPERATOR-READY',
+    signal: 'Fashion operations',
     tags: ['UIKit', 'REST APIs', 'Push Notifications'],
     systems: ['Role-based flows', 'Show timing', 'Operational lists', 'Push alerts'],
     accent: 'rgba(244,114,182,0.08)',
     highlight: '#f472b6',
   },
   {
-    id: 'NODE_03',
+    id: '03',
     title: 'CLIQ',
-    nodeTitle: 'Private Social Graph',
+    nodeTitle: 'An invite-only social surface where trust is the product architecture.',
     type: 'Private social graph',
     context:
       'A secure invite-only social platform designed for private connection and content sharing with a trust-first experience.',
@@ -228,16 +203,16 @@ export const projects = [
       'The graph starts with trust boundaries, then layers content, profile state, and invite recovery on top of those permissions.',
     outcome:
       'A private community surface built around trust, clear access, and low-friction sharing.',
-    signal: 'TRUST-FIRST',
+    signal: 'Private social graph',
     tags: ['Swift', 'REST APIs', 'Secure Flows'],
     systems: ['Invite graph', 'Secure access', 'Content feeds', 'API state'],
     accent: 'rgba(41,151,255,0.08)',
     highlight: '#2997ff',
   },
   {
-    id: 'NODE_04',
+    id: '04',
     title: 'ChatAI',
-    nodeTitle: 'Localized AI Interface',
+    nodeTitle: 'A localized assistant shaped around language, rhythm, and daily utility.',
     type: 'Localized AI assistant',
     context:
       'An Arabic language AI assistant with full Arabic UI support for task management and conversational chat.',
@@ -251,16 +226,16 @@ export const projects = [
       'Conversation state, task state, localization, and purchase state stay explicit so generated work never feels detached from the app.',
     outcome:
       'A focused assistant experience where AI is packaged as a daily-use utility instead of a generic chat screen.',
-    signal: 'AI WORKFLOW',
+    signal: 'Localized AI utility',
     tags: ['Localization', 'AI Chat', 'In-App Purchases'],
     systems: ['RTL interface', 'AI chat flows', 'Subscriptions', 'Task state'],
     accent: 'rgba(168,85,247,0.08)',
     highlight: '#a855f7',
   },
   {
-    id: 'NODE_05',
+    id: '05',
     title: 'WINGR',
-    nodeTitle: 'Realtime Social Discovery',
+    nodeTitle: 'A discovery loop designed to make intent feel clearer.',
     type: 'Realtime social discovery',
     context:
       'A dating app focused on better matchmaking and reducing awkward matches through more intentional social discovery.',
@@ -274,16 +249,16 @@ export const projects = [
       'Profile updates, match state, and notifications are treated as a single loop so users understand what changed and why.',
     outcome:
       'A mobile dating flow shaped around clearer intent, better rhythm, and less accidental interaction.',
-    signal: 'LIVE STATE',
+    signal: 'Social discovery',
     tags: ['Swift', 'Realtime Features', 'Mobile UX'],
     systems: ['Match state', 'Realtime events', 'Notifications', 'Profile flows'],
     accent: 'rgba(251,191,36,0.08)',
     highlight: '#fbbf24',
   },
   {
-    id: 'NODE_06',
+    id: '06',
     title: 'MND Moves N Daily',
-    nodeTitle: 'Daily Wellness Engine',
+    nodeTitle: 'A daily wellness workflow with fast sync and low cognitive load.',
     type: 'Wellness habit platform',
     context:
       'A mobile product built with REST API and Firebase integration to support active daily-use workflows.',
@@ -297,7 +272,7 @@ export const projects = [
       'Daily actions map into a compact sync model with clear progress feedback and resilient Firebase-backed state.',
     outcome:
       'A durable wellness workflow with fast state sync and low cognitive load.',
-    signal: 'SYSTEM HEALTHY',
+    signal: 'Daily wellness',
     tags: ['Firebase', 'REST APIs', 'Swift'],
     systems: ['Firebase state', 'REST sync', 'Daily workflows', 'Progress loops'],
     accent: 'rgba(16,185,129,0.08)',
@@ -305,35 +280,27 @@ export const projects = [
   },
 ];
 
-export const telemetrySystems = [
+export const craftModes = [
   {
-    label: 'Native Surface',
-    value: 'UIKit / SwiftUI',
-    signal: 'Interface rhythm, haptics, accessibility, native feel',
+    label: 'Native product craft',
+    value: 'UIKit, SwiftUI, haptics, accessibility, motion',
+    signal: 'Interfaces that feel deliberate before they feel decorative.',
   },
   {
-    label: 'Realtime Layer',
-    value: 'BLE / Socket / Firebase',
-    signal: 'Connection state, recovery paths, visible sync',
+    label: 'Live system behavior',
+    value: 'BLE, Socket.IO, Firebase, REST, background work',
+    signal: 'Connection state and recovery paths that users can trust.',
   },
   {
-    label: 'Product Loop',
-    value: 'Release / QA / App Store',
-    signal: 'Subscriptions, edge cases, product readiness',
+    label: 'Product delivery',
+    value: 'Release planning, QA, App Store, subscriptions',
+    signal: 'Shipping pressure handled as part of product design.',
   },
   {
-    label: 'AI Workflow',
-    value: 'Review / Tests / Specs',
-    signal: 'Faster exploration with human-owned judgment',
+    label: 'Engineering leverage',
+    value: 'Specs, review, test matrices, refactor support',
+    signal: 'AI-assisted speed with human-owned decisions.',
   },
-];
-
-export const coreSkills = [
-  { name: 'Swift + UIKit', level: 95, desc: 'Native architecture, custom surfaces, debugging, and shipping' },
-  { name: 'SwiftUI + Combine', level: 86, desc: 'Modern interface state, reactive flows, and mixed-stack delivery' },
-  { name: 'Realtime Integrations', level: 84, desc: 'BLE, sockets, Firebase, connection state, and recovery paths' },
-  { name: 'Release Systems', level: 82, desc: 'App Store delivery, subscriptions, QA loops, and operational readiness' },
-  { name: 'AI-assisted Workflow', level: 80, desc: 'Spec shaping, code review, test matrices, and implementation leverage' },
 ];
 
 export const skillCategories = [
@@ -353,32 +320,32 @@ export const skillCategories = [
 
 export const buildJournal = [
   {
-    date: 'Operator Log 01',
+    date: 'Note 01',
     title: 'Realtime UI is a trust problem before it is a data problem.',
     body:
       'Live systems need visible connection state, graceful recovery, and interfaces that tell users what is happening without making them manage the machine.',
-    signal: 'Realtime-safe',
+    signal: 'Realtime',
   },
   {
-    date: 'Operator Log 02',
+    date: 'Note 02',
     title: 'AI speeds up execution only when the architecture is already legible.',
     body:
       'I use AI to pressure-test flows, generate edge-case matrices, and inspect implementation paths, but the system boundaries stay human-owned.',
-    signal: 'AI-native',
+    signal: 'Judgment',
   },
   {
-    date: 'Operator Log 03',
+    date: 'Note 03',
     title: 'Release quality starts before the feature is visually complete.',
     body:
       'Subscriptions, permissions, networking, empty states, and App Store behavior are part of the feature shape, not cleanup after polish.',
-    signal: 'Release-aware',
+    signal: 'Release',
   },
   {
-    date: 'Operator Log 04',
+    date: 'Note 04',
     title: 'Native polish is mostly rhythm.',
     body:
       'A mobile product feels premium when loading, motion, haptics, feedback, and state transitions land with the same quiet timing.',
-    signal: 'Native-first',
+    signal: 'Native feel',
   },
 ];
 

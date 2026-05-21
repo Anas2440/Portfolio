@@ -16,13 +16,13 @@ const Home = () => {
       <WorldBackdrop />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.018),transparent_14%,transparent_88%,rgba(255,255,255,0.018))]" />
       <Hero />
-      <DeferredSection anchorId="architecture" minHeightClass="min-h-[720px] md:min-h-[940px]">
-        <EngineeringOS />
-      </DeferredSection>
       <DeferredSection anchorId="nodes" minHeightClass="min-h-[900px] md:min-h-[1240px]">
         <Projects />
       </DeferredSection>
-      <DeferredSection anchorId="telemetry" minHeightClass="min-h-[760px] md:min-h-[940px]">
+      <DeferredSection anchorId="architecture" minHeightClass="min-h-[720px] md:min-h-[940px]">
+        <EngineeringOS />
+      </DeferredSection>
+      <DeferredSection anchorId="capability" minHeightClass="min-h-[760px] md:min-h-[940px]">
         <Skills />
       </DeferredSection>
       <DeferredSection anchorId="journal" minHeightClass="min-h-[720px] md:min-h-[820px]">

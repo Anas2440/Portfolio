@@ -5,6 +5,7 @@ import { scrollToAnchor } from './utils/scrollToAnchor';
 const Home = lazy(() => import('./pages/Home'));
 const Footer = lazy(() => import('./components/Footer'));
 const FloatingWidget = lazy(() => import('./components/FloatingWidget'));
+const PortfolioGuide = lazy(() => import('./components/PortfolioGuide'));
 
 const PageFallback = () => (
   <div className="min-h-screen bg-[#070b12]" aria-hidden>
@@ -45,6 +46,7 @@ function App() {
       </main>
       <Suspense fallback={null}>
         <Footer />
+        <PortfolioGuide />
         <FloatingWidget />
       </Suspense>
     </div>

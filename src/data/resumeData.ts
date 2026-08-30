@@ -108,18 +108,18 @@ export const aiWorkflow = [
 
 export const experiences = [
   {
-    year: 'Aug 2025 - Present',
+    year: 'Aug 2025 - Apr 2026',
     role: 'iOS Developer - Associate Level 3',
     company: 'smartData Enterprises Inc',
-    current: true,
+    current: false,
     description:
-      'Owning enterprise iOS surfaces where realtime data, device connectivity, subscriptions, and product constraints need to move as one system.',
+      'Built enterprise iOS systems where realtime data, device connectivity, subscriptions, and production constraints had to move as one reliable product.',
     highlights: [
-      'Polar SDK and BLE sensor connectivity',
-      'Scanning, pairing, connection recovery, and live stream state',
-      'Socket communication and subscription access control',
-      'REST synchronization with background thread discipline',
-      'Weekly delivery loops with visible product risk',
+      'CoreBluetooth discovery, pairing, connection recovery, and realtime synchronization',
+      'Polar SDK biometric monitoring for heart rate, HRV, steps, and recovery data',
+      'WebSocket and REST communication for dependable live product state',
+      'StoreKit entitlement management and premium feature gating',
+      'Reusable UI components, performance optimization, and App Store delivery',
     ],
   },
   {
@@ -131,10 +131,10 @@ export const experiences = [
       'Shipped a wide product range across social, fitness, education, and utility apps, building the release muscle behind repeated App Store delivery.',
     highlights: [
       '10+ launched iOS products across multiple categories',
-      '100,000+ total downloads influenced',
-      'UIKit and Combine UI performance improvements',
-      'REST integration and faster data retrieval paths',
-      'Reusable components, UI tests, and release support',
+      'Swift and UIKit product development across complete release cycles',
+      'REST, JSON, Firebase, authentication, profiles, and notification flows',
+      'Reusable components and modular code for faster feature delivery',
+      'Third-party SDKs, in-app purchases, analytics, and App Store maintenance',
     ],
   },
 ];
@@ -143,23 +143,23 @@ export const projects = [
   {
     id: '01',
     title: 'CalmTrade',
-    nodeTitle: 'A trading wellness product that turns body signals into product judgment.',
-    type: 'Fintech wellness system',
+    nodeTitle: 'A trading wellness platform where body signals become decision context.',
+    type: 'Biometric trading wellness',
     context:
-      'A trading wellness platform for day traders combining biometric data, HealthKit, broker sync, and reflective journaling.',
+      'A wellness-focused trading platform combining biometric insights with trading activity to support healthier decision-making.',
     description:
-      'A trading wellness platform for day traders combining biometric data, HealthKit, broker sync, and reflective journaling.',
+      'Live wearable data, HealthKit metrics, trading events, analytics, and subscriptions move through one native iOS experience.',
     challenge:
-      'Help traders understand emotional and biometric patterns without making the product feel clinical or noisy.',
+      'Turn continuous biometric and trading data into useful context without making the experience feel clinical or overwhelming.',
     decisions:
-      'Separated sensor state, broker events, and journal persistence so each flow could fail gracefully without collapsing the session.',
+      'Kept device connectivity, wellness state, live synchronization, analytics, and premium access as legible product layers.',
     systemDesign:
-      'Polar SDK and HealthKit feed local state, socket events synchronize trading context, and persistence keeps the recovery path visible.',
+      'CoreBluetooth and Polar SDK capture live signals, HealthKit contributes wellness context, Firebase and Socket.IO synchronize state, and StoreKit controls access.',
     outcome:
-      'A product system that connects body signals, trading behavior, and reflective workflows in one native experience.',
+      'A connected product experience that helps traders view their decisions alongside changing wellness signals.',
     signal: 'Realtime biometric product',
-    tags: ['CoreData', 'Polar SDK', 'BLE', 'Socket.IO', 'REST APIs', 'SwiftUI'],
-    systems: ['Realtime biometrics', 'HealthKit sync', 'Socket state', 'Local persistence'],
+    tags: ['Swift', 'UIKit', 'CoreBluetooth', 'Polar SDK', 'HealthKit', 'Firebase', 'StoreKit', 'Socket.IO'],
+    systems: ['Wearable signals', 'Wellness context', 'Live synchronization', 'Premium access'],
     accent: 'rgba(122,196,255,0.08)',
     highlight: '#7ac4ff',
   },
@@ -181,102 +181,171 @@ export const projects = [
     outcome:
       'A mobile command layer for teams coordinating people, timing, assets, and show progress.',
     signal: 'Fashion operations',
-    tags: ['UIKit', 'REST APIs', 'Push Notifications'],
-    systems: ['Role-based flows', 'Show timing', 'Operational lists', 'Push alerts'],
+    tags: ['Swift', 'UIKit', 'Firebase', 'REST APIs', 'Cloud Storage', 'Push Notifications'],
+    systems: ['Casting and fittings', 'Production schedules', 'Cloud collaboration', 'Push alerts'],
     accent: 'rgba(244,114,182,0.08)',
     highlight: '#f472b6',
   },
   {
     id: '03',
-    title: 'CLIQ',
-    nodeTitle: 'An invite-only social surface where trust is the product architecture.',
-    type: 'Private social graph',
-    context:
-      'A secure invite-only social platform designed for private connection and content sharing with a trust-first experience.',
-    description:
-      'A secure invite-only social platform designed for private connection and content sharing with a trust-first experience.',
-    challenge:
-      'Make private connection feel intentional while keeping onboarding and content flows lightweight.',
-    decisions:
-      'Used invite gates, API-driven social state, clear access feedback, and a reduced-noise interaction model.',
-    systemDesign:
-      'The graph starts with trust boundaries, then layers content, profile state, and invite recovery on top of those permissions.',
-    outcome:
-      'A private community surface built around trust, clear access, and low-friction sharing.',
-    signal: 'Private social graph',
-    tags: ['Swift', 'REST APIs', 'Secure Flows'],
-    systems: ['Invite graph', 'Secure access', 'Content feeds', 'API state'],
-    accent: 'rgba(41,151,255,0.08)',
-    highlight: '#2997ff',
-  },
-  {
-    id: '04',
-    title: 'ChatAI',
-    nodeTitle: 'A localized assistant shaped around language, rhythm, and daily utility.',
-    type: 'Localized AI assistant',
-    context:
-      'An Arabic language AI assistant with full Arabic UI support for task management and conversational chat.',
-    description:
-      'An Arabic language AI assistant with full Arabic UI support for task management and conversational chat.',
-    challenge:
-      'Deliver an AI product that feels native to Arabic users across layout, task flows, and monetization.',
-    decisions:
-      'Handled RTL interface rhythm, generated-output states, subscription entry points, and task flows without hiding AI uncertainty.',
-    systemDesign:
-      'Conversation state, task state, localization, and purchase state stay explicit so generated work never feels detached from the app.',
-    outcome:
-      'A focused assistant experience where AI is packaged as a daily-use utility instead of a generic chat screen.',
-    signal: 'Localized AI utility',
-    tags: ['Localization', 'AI Chat', 'In-App Purchases'],
-    systems: ['RTL interface', 'AI chat flows', 'Subscriptions', 'Task state'],
-    accent: 'rgba(168,85,247,0.08)',
-    highlight: '#a855f7',
-  },
-  {
-    id: '05',
     title: 'WINGR',
-    nodeTitle: 'A discovery loop designed to make intent feel clearer.',
-    type: 'Realtime social discovery',
+    nodeTitle: 'A dating experience built to make matching intent clearer.',
+    type: 'Social discovery product',
     context:
-      'A dating app focused on better matchmaking and reducing awkward matches through more intentional social discovery.',
+      'A social dating app with a matchmaking approach focused on reducing miscommunication and awkward matches.',
     description:
-      'A dating app focused on better matchmaking and reducing awkward matches through more intentional social discovery.',
+      'A native iOS discovery experience backed by Firebase and designed around clearer matching signals.',
     challenge:
-      'Make social discovery feel more deliberate without slowing down the core matching loop.',
+      'Make discovery feel fast while giving each match enough context to feel intentional.',
     decisions:
-      'Balanced realtime interaction, profile state, notification timing, and lightweight decision surfaces.',
+      'Organized profiles, match state, and Firebase-backed updates around a lightweight mobile interaction loop.',
     systemDesign:
-      'Profile updates, match state, and notifications are treated as a single loop so users understand what changed and why.',
+      'Swift-based profile flows feed Firebase state so discovery and match changes remain current across the experience.',
     outcome:
-      'A mobile dating flow shaped around clearer intent, better rhythm, and less accidental interaction.',
-    signal: 'Social discovery',
-    tags: ['Swift', 'Realtime Features', 'Mobile UX'],
-    systems: ['Match state', 'Realtime events', 'Notifications', 'Profile flows'],
+      'A social discovery product shaped around clearer intent and less accidental interaction.',
+    signal: 'Intentional matchmaking',
+    tags: ['Swift', 'Xcode', 'iOS', 'Firebase'],
+    systems: ['Profile state', 'Discovery flow', 'Match updates', 'Firebase sync'],
     accent: 'rgba(251,191,36,0.08)',
     highlight: '#fbbf24',
   },
   {
-    id: '06',
-    title: 'MND Moves N Daily',
-    nodeTitle: 'A daily wellness workflow with fast sync and low cognitive load.',
-    type: 'Wellness habit platform',
+    id: '04',
+    title: 'STUUDJE',
+    nodeTitle: 'An all-in-one study system connecting learning, tutoring, and exchange.',
+    type: 'Education platform',
     context:
-      'A mobile product built with REST API and Firebase integration to support active daily-use workflows.',
+      'A study app bringing notes, book summaries, tutoring, and a peer-to-peer marketplace into one mobile product.',
     description:
-      'A mobile product built with REST API and Firebase integration to support active daily-use workflows.',
+      'A multi-surface education experience built with native iOS flows, Firebase, and REST-backed content.',
     challenge:
-      'Support repeated daily wellness actions without turning the product into another cluttered tracker.',
+      'Keep several different learning and marketplace workflows coherent inside one application.',
     decisions:
-      'Used Firebase-backed state, REST integrations, and straightforward progress flows optimized for repeat use.',
+      'Separated learning content, tutoring actions, and marketplace state while keeping navigation familiar and direct.',
     systemDesign:
-      'Daily actions map into a compact sync model with clear progress feedback and resilient Firebase-backed state.',
+      'UIKit presents the native surface while Firebase and REST APIs coordinate content and shared product state.',
     outcome:
-      'A durable wellness workflow with fast state sync and low cognitive load.',
-    signal: 'Daily wellness',
-    tags: ['Firebase', 'REST APIs', 'Swift'],
-    systems: ['Firebase state', 'REST sync', 'Daily workflows', 'Progress loops'],
-    accent: 'rgba(16,185,129,0.08)',
-    highlight: '#10b981',
+      'A consolidated learning product that reduces the distance between studying, support, and peer exchange.',
+    signal: 'Connected learning',
+    tags: ['Swift', 'UIKit', 'Firebase', 'REST APIs'],
+    systems: ['Learning content', 'Tutoring flows', 'Marketplace state', 'Cloud sync'],
+    accent: 'rgba(96,165,250,0.08)',
+    highlight: '#60a5fa',
+  },
+  {
+    id: '05',
+    title: 'ChatAlif',
+    nodeTitle: 'An Arabic-first AI assistant shaped around language and daily utility.',
+    type: 'Localized AI assistant',
+    context:
+      'An Arabic-language AI assistant with a complete Arabic interface for task management and conversational chat.',
+    description:
+      'A localized native experience combining AI conversation, task flows, and in-app purchases.',
+    challenge:
+      'Make generated assistance feel native across Arabic reading direction, task state, and monetization.',
+    decisions:
+      'Treated localization, conversation state, and subscription access as core product behavior instead of surface-level translation.',
+    systemDesign:
+      'UIKit coordinates Arabic-first presentation while explicit chat, task, and purchase states keep AI output grounded in the application.',
+    outcome:
+      'An AI utility designed to feel culturally and functionally native for Arabic-speaking users.',
+    signal: 'Arabic-first AI utility',
+    tags: ['Swift', 'UIKit', 'Arabic Localization', 'AI Chat', 'In-App Purchases'],
+    systems: ['RTL interface', 'Conversation state', 'Task flows', 'Premium access'],
+    accent: 'rgba(168,85,247,0.08)',
+    highlight: '#a855f7',
+  },
+  {
+    id: '06',
+    title: 'CLIQK',
+    nodeTitle: 'An invite-only social platform where privacy defines the experience.',
+    type: 'Private social network',
+    context:
+      'A privacy-focused social platform with a secure invite-only ecosystem for connecting and sharing content.',
+    description:
+      'A native social product built around controlled access, protected communication, and API-backed content.',
+    challenge:
+      'Keep private connection deliberate without adding friction to everyday social interaction.',
+    decisions:
+      'Placed invite boundaries, access feedback, and secure sharing at the center of the user journey.',
+    systemDesign:
+      'UIKit presents the social surface while REST services and encrypted communication preserve the trust boundary underneath it.',
+    outcome:
+      'A focused community experience where entry, connection, and sharing begin with privacy.',
+    signal: 'Privacy-first social graph',
+    tags: ['Swift', 'UIKit', 'End-to-End Encryption', 'REST API'],
+    systems: ['Invite access', 'Private sharing', 'Encrypted communication', 'API state'],
+    accent: 'rgba(41,151,255,0.08)',
+    highlight: '#2997ff',
+  },
+  {
+    id: '07',
+    title: 'Bookbag',
+    nodeTitle: 'A school communication layer that keeps families close to daily learning.',
+    type: 'Parent-school platform',
+    context:
+      'A school application for parents combining events, homework, notices, and role-based publishing.',
+    description:
+      'A native iOS communication product that gives families one reliable view of school activity.',
+    challenge:
+      'Make frequent school updates easy to publish, discover, and understand across different user roles.',
+    decisions:
+      'Organized the experience around clear content types and role-aware posting rather than a single undifferentiated feed.',
+    systemDesign:
+      'Role permissions shape publishing while events, homework, and notices stay distinct in the parent-facing experience.',
+    outcome:
+      'A simpler communication channel between schools and families for recurring academic information.',
+    signal: 'Role-aware communication',
+    tags: ['iOS', 'Swift', 'Xcode'],
+    systems: ['Role permissions', 'Events', 'Homework', 'School notices'],
+    accent: 'rgba(56,189,248,0.08)',
+    highlight: '#38bdf8',
+  },
+  {
+    id: '08',
+    title: 'Fettle',
+    nodeTitle: 'A coaching platform that turns workout plans into visible progress.',
+    type: 'Fitness coaching product',
+    context:
+      'A fitness coaching platform for building workout plans and tracking client progress.',
+    description:
+      'A native product connecting coaches, structured training plans, and Firebase-backed progress state.',
+    challenge:
+      'Keep planning detailed enough for coaches while making daily progress simple for clients.',
+    decisions:
+      'Separated plan construction from repeat-use tracking so both sides of the coaching relationship stay focused.',
+    systemDesign:
+      'UIKit supports coaching and workout surfaces while Firebase keeps plans and progress aligned across users.',
+    outcome:
+      'A clearer loop between program design, workout completion, and coaching visibility.',
+    signal: 'Coaching progress loop',
+    tags: ['iOS', 'Swift', 'UIKit', 'Firebase'],
+    systems: ['Workout planning', 'Client progress', 'Coach visibility', 'Firebase state'],
+    accent: 'rgba(52,211,153,0.08)',
+    highlight: '#34d399',
+  },
+  {
+    id: '09',
+    title: 'MND Movers N Dolly',
+    nodeTitle: 'Three logistics products connected through one delivery experience.',
+    type: 'Moving and delivery suite',
+    context:
+      'A coordinated UI system for three moving and delivery applications with mapping and backend integration.',
+    description:
+      'A native logistics suite combining role-specific interfaces, REST services, Firebase, and Mapbox.',
+    challenge:
+      'Keep a multi-app moving workflow coherent while each participant sees only the actions relevant to their role.',
+    decisions:
+      'Used shared interaction patterns across the suite while keeping role-specific flows and map context explicit.',
+    systemDesign:
+      'MVC-based iOS interfaces coordinate REST data, Firebase state, and Mapbox location context across the three products.',
+    outcome:
+      'A connected delivery workflow spanning multiple applications without losing operational clarity.',
+    signal: 'Multi-app logistics',
+    tags: ['iOS', 'Swift', 'MVC', 'REST APIs', 'Firebase', 'Mapbox'],
+    systems: ['Role-based apps', 'Delivery state', 'Map context', 'Backend sync'],
+    accent: 'rgba(251,146,60,0.08)',
+    highlight: '#fb923c',
   },
 ];
 
@@ -352,17 +421,17 @@ export const buildJournal = [
 export const education = [
   {
     degree: 'B.Tech in Information Technology',
-    school: 'LJ Institute of Engineering and Technology',
-    year: 'Aug 2022 - Jun 2026',
+    school: 'Silver Oak University',
+    year: '',
   },
   {
     degree: 'HSC',
     school: "St. Xavier's High School, Mirzapur",
-    year: 'Jun 2020 - Apr 2022',
+    year: '',
   },
   {
     degree: 'SSC',
     school: "St. Xavier's High School, Mirzapur",
-    year: 'Jul 2019 - Jun 2020',
+    year: '',
   },
 ];

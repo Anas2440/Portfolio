@@ -8,11 +8,21 @@ export default {
     './src/pages/Home.tsx',
     './src/components/**/*.{js,ts,jsx,tsx}',
     './src/hooks/**/*.{js,ts,jsx,tsx}',
+    './src/content/**/*.{js,ts,jsx,tsx}',
     './src/data/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
       colors: {
+        void: 'var(--color-void)',
+        violet: {
+          deep: 'var(--color-deep-violet)',
+          electric: 'var(--color-electric-lavender)',
+        },
+        mist: 'var(--color-mist)',
+        ink: 'var(--color-white)',
+        muted: 'var(--color-muted)',
+        border: 'var(--color-border)',
         apple: {
           gray: '#1d1d1f',
           dark: '#000000',
@@ -20,17 +30,18 @@ export default {
           blue: '#2997ff',
         },
         surface: {
-          DEFAULT: '#111113',
-          1: '#161618',
-          2: '#1c1c1f',
+          DEFAULT: 'var(--color-surface)',
+          1: 'var(--background-surface-raised)',
+          2: 'color-mix(in srgb, var(--color-surface) 78%, var(--color-mist) 22%)',
         },
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Helvetica Neue"', 'sans-serif'],
+        sans: ['var(--font-sans)'],
+        display: ['var(--font-display)'],
       },
       borderRadius: {
-        '2xl': '20px',
-        '3xl': '28px',
+        '2xl': 'var(--radius-lg)',
+        '3xl': 'var(--radius-xl)',
       },
       boxShadow: {
         'glass': '0 4px 24px -4px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06) inset',

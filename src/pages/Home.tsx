@@ -12,7 +12,7 @@ const ContactSection = lazy(() => import("../components/sections/ContactSection"
 
 const Home = () => {
   return (
-    <div className="experience-root relative overflow-x-clip pb-16 text-white selection:bg-[#d7b56d]/35 selection:text-white">
+    <div className="experience-root relative overflow-x-clip text-ink selection:bg-violet-electric/35 selection:text-ink">
       <WorldBackdrop />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.018),transparent_14%,transparent_88%,rgba(255,255,255,0.018))]" />
       <Hero />

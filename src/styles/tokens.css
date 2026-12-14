@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark;
+
+  /* Midnight × Ultraviolet — canonical palette */
+  --color-void: #0A0B12;
+  --color-surface: #151522;
+  --color-deep-violet: #5145A9;
+  --color-electric-lavender: #A99BFF;
+  --color-mist: #DCD7FF;
+  --color-white: #F1F0F5;
+  --color-muted: #777486;
+  --color-border: #292638;
+
+  /* Semantic color roles */
+  --background-canvas: var(--color-void);
+  --background-surface: var(--color-surface);
+  --background-surface-raised: color-mix(in srgb, var(--color-surface) 88%, var(--color-mist) 12%);
+  --background-glass: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  --text-primary: var(--color-white);
+  --text-secondary: var(--color-mist);
+  --text-muted: #aaa6bc;
+  --accent-primary: var(--color-electric-lavender);
+  --accent-secondary: var(--color-deep-violet);
+  --border-default: var(--color-border);
+  --border-highlight: color-mix(in srgb, var(--color-electric-lavender) 28%, var(--color-border));
+  --highlight-subtle: color-mix(in srgb, var(--color-electric-lavender) 10%, transparent);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 2.4vw, 2.5rem);
+  --text-3xl: clamp(2.5rem, 5vw, 5rem);
+  --text-display: clamp(4rem, 11vw, 10rem);
+  --leading-tight: 0.95;
+  --leading-heading: 1.08;
+  --leading-body: 1.65;
+
+  /* Layout */
+  --content-narrow: 46rem;
+  --content-default: 74rem;
+  --content-wide: 90rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  /* Motion */
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 600ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Liquid-glass accents; deliberately not a default surface */
+  --glass-border: color-mix(in srgb, var(--color-mist) 14%, transparent);
+  --glass-shadow: 0 18px 60px rgba(2, 2, 8, 0.32);
+  --glass-blur: 14px;
+}
+

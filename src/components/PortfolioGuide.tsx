@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { ArrowRight, ChevronDown, Mail, Sparkles } from 'lucide-react';
-import { profile } from '../data/resumeData';
+import { profile } from '../content';
 
 const journey = [
   {
@@ -136,7 +136,7 @@ const PortfolioGuide = () => {
 
   const activeIndex = sections.findIndex((section) => section.id === activeId);
   const activeStep = sections[activeIndex] ?? sections[0];
-  const visible = ready && !(activeId === 'nodes' && workStageActive);
+  const visible = ready && activeId !== 'boot' && !(activeId === 'nodes' && workStageActive);
 
   const handleJourneyAction = () => {
     if (activeStep.href !== '#project-stage') return;
@@ -160,7 +160,7 @@ const PortfolioGuide = () => {
               alt=""
               width="941"
               height="1672"
-              loading="eager"
+              loading="lazy"
             />
             <span><i /> Portfolio guide</span>
           </div>

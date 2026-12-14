@@ -1,115 +1,123 @@
 import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { profile } from '../../content';
 import Reveal from '../Reveal';
-import portrait from '../../../Snapchat-380952888.jpg';
+import { createHeroPortalControls } from '../../motion/heroPortalControls';
+import { useHeroToWorkTransition } from '../../motion/useHeroToWorkTransition';
+import HeroPortal from './HeroPortal';
+import './Hero.css';
 
 const Hero = () => {
   const rootRef = useRef<HTMLElement | null>(null);
+  const portalControlsRef = useRef(createHeroPortalControls());
+
+  useHeroToWorkTransition({
+    heroRef: rootRef,
+    portalControls: portalControlsRef.current,
+  });
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (reduceMotion || !finePointer) return;
+
     let frame = 0;
 
-    const updateScroll = () => {
-      const depth = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)));
-      root.style.setProperty('--opening-scroll', depth.toFixed(3));
-    };
-
-    const onScroll = () => {
-      if (frame) return;
+    const updatePointer = (event: PointerEvent) => {
+      if (frame) window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
+        const bounds = root.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / Math.max(1, bounds.width) - 0.5;
+        const y = (event.clientY - bounds.top) / Math.max(1, bounds.height) - 0.5;
+
+        root.style.setProperty('--hero-pointer-x', x.toFixed(3));
+        root.style.setProperty('--hero-pointer-y', y.toFixed(3));
         frame = 0;
-        updateScroll();
       });
     };
 
-    const onPointerMove = (event: PointerEvent) => {
-      if (reduceMotion || !finePointer) return;
-
-      const x = event.clientX / Math.max(1, window.innerWidth) - 0.5;
-      const y = event.clientY / Math.max(1, window.innerHeight) - 0.5;
-
-      root.style.setProperty('--opening-x', x.toFixed(3));
-      root.style.setProperty('--opening-y', y.toFixed(3));
+    const resetPointer = () => {
+      root.style.setProperty('--hero-pointer-x', '0');
+      root.style.setProperty('--hero-pointer-y', '0');
     };
 
-    updateScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    root.addEventListener('pointermove', updatePointer, { passive: true });
+    root.addEventListener('pointerleave', resetPointer);
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('pointermove', onPointerMove);
+      root.removeEventListener('pointermove', updatePointer);
+      root.removeEventListener('pointerleave', resetPointer);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 
+  const [firstName, ...lastNameParts] = profile.name.split(' ');
+  const lastName = lastNameParts.join(' ');
+
   return (
-    <section
-      id="boot"
-      ref={rootRef}
-      className="opening-hero scene relative isolate flex min-h-[100svh] overflow-hidden"
-    >
-      <div className="opening-atmosphere pointer-events-none absolute inset-0" aria-hidden>
-        <div className="opening-light opening-light-warm" />
-        <div className="opening-light opening-light-cool" />
-        <div className="opening-film-grain" />
+    <section id="boot" ref={rootRef} className="hero-opening scene">
+      <div className="hero-atmosphere" aria-hidden="true">
+        <div className="hero-atmosphere-grid" />
+        <div className="hero-atmosphere-light" />
       </div>
 
-      <div className="opening-portrait-wrap" aria-hidden="true">
-        <img
-          src={portrait}
-          alt=""
-          width="1080"
-          height="1920"
-          className="opening-portrait"
-          loading="eager"
-          decoding="async"
-        />
-      </div>
-
-      <div className="opening-shell relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1540px] flex-col justify-end px-5 pb-8 pt-24 sm:px-8 md:px-10 md:pb-10 lg:px-12 xl:px-14">
-        <div className="opening-layout w-full">
-          <div className="opening-title-area">
+      <div className="hero-shell">
+        <div className="hero-composition">
+          <div className="hero-identity">
             <Reveal delay={40}>
-              <p className="opening-kicker">Products with feeling. Engineering with restraint.</p>
-            </Reveal>
-
-            <Reveal as="h1" className="opening-title" delay={100}>
-              <span>Anas</span>
-              <span>Parekh</span>
-            </Reveal>
-          </div>
-
-          <div className="opening-copy">
-            <Reveal delay={180}>
-              <p className="opening-statement">
-                I build calm, intelligent iOS products with the kind of detail people feel before they notice.
+              <p className="hero-eyebrow">
+                <span>Independent technology professional</span>
+                <span>{profile.location}</span>
               </p>
             </Reveal>
 
-            <Reveal className="opening-actions" delay={260}>
-              <a href="#nodes" className="opening-action opening-action-primary">
-                Selected work
-                <ArrowUpRight className="h-4 w-4" />
+            <Reveal as="h1" className="hero-title" delay={90}>
+              <span>{firstName}</span>
+              <span>{lastName}</span>
+            </Reveal>
+          </div>
+
+          <HeroPortal controls={portalControlsRef.current} />
+
+          <div className="hero-narrative">
+            <Reveal delay={170}>
+              <p className="hero-positioning">{profile.positioning}</p>
+            </Reveal>
+
+            <Reveal delay={220}>
+              <p className="hero-specialty">{profile.specialty}</p>
+            </Reveal>
+
+            <Reveal className="hero-actions" delay={280}>
+              <a href="#nodes" className="hero-action hero-action-primary">
+                <span>Explore selected work</span>
+                <ArrowUpRight />
               </a>
-              <a href="#contact" className="opening-action">
-                Start a conversation
+              <a href="#contact" className="hero-action hero-action-secondary">
+                <span>Start a conversation</span>
               </a>
             </Reveal>
           </div>
         </div>
 
-        <Reveal className="opening-scroll" delay={360}>
-          <a href="#nodes" className="opening-scroll-link" aria-label="Continue to the next section">
-            <span>Continue</span>
-            <ArrowDown className="h-4 w-4" />
-          </a>
-        </Reveal>
+        <div className="hero-lower-rail">
+          <Reveal className="hero-disciplines" delay={320}>
+            <span>Engineering</span>
+            <span>Native iOS</span>
+            <span>Product systems</span>
+          </Reveal>
+
+          <Reveal delay={350}>
+            <a href="#nodes" className="hero-scroll-cue" aria-label="Continue to selected work">
+              <span>Scroll to explore</span>
+              <i aria-hidden="true" />
+              <ArrowDown />
+            </a>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

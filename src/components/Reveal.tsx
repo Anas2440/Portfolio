@@ -1,4 +1,4 @@
-import React, { type CSSProperties, type ElementType, type ReactNode } from 'react';
+import { type CSSProperties, type ElementType, type ReactNode } from 'react';
 import { useInViewOnce } from '../hooks/useReveal';
 
 type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'none';

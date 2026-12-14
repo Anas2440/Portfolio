@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FileDown, Mail } from 'lucide-react';
 import resumePdf from '../../AnasParekh.pdf';
-import { profile, scenes } from '../data/resumeData';
+import { profile, scenes } from '../content';
 
 const FloatingWidget = () => {
-  const [activeScene, setActiveScene] = useState(scenes[0]);
+  const [activeScene, setActiveScene] = useState<(typeof scenes)[number]>(scenes[0]);
   const [visible, setVisible] = useState(false);
 
   const sceneLookup = useMemo(() => scenes, []);

@@ -1,0 +1,64 @@
+.sequence-seek { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; scroll-margin: 0; pointer-events: none; }
+.sequence { width: 100%; padding-block: .1rem 1.2rem; }
+.sequence-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 20.2vw, 19rem); gap: 2rem; }
+.sequence-figure { align-self: center; }
+.stage-art { position: relative; isolation: isolate; aspect-ratio: 16/9; background: #a5988a; }
+.stage-art > picture, .stage-art > video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage-art > video { opacity: 0; pointer-events: none; }
+[data-video-ready="true"] .stage-art > video { opacity: 1; }
+.artwork { display: block; width: 100%; height: auto; background: #a5988a; }
+.art-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: .7rem;
+  padding-block: .8rem .55rem;
+  color: var(--secondary);
+  letter-spacing: .11em;
+  font-weight: 550;
+  font-size: .625rem;
+}
+.chapter {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-self: stretch;
+  border-top: 1px solid var(--ink);
+  padding: 1.05rem .75rem .55rem 0;
+}
+.chapter-label { color: var(--secondary); }
+.chapter-label span { color: #934b33; font-variant-numeric: tabular-nums; }
+.chapter-note { align-self: center; padding-block: 1.6rem; }
+.chapter h3, .still-caption h3 {
+  font: normal clamp(2.7rem, 4.15vw, 4.45rem) / .91 var(--display);
+  letter-spacing: -.046em;
+  text-wrap: balance;
+}
+.chapter-note p { max-width: 14rem; margin-top: 1.12rem; font-size: .9rem; }
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 1.2rem;
+}
+.chapters button {
+  border: 0;
+  border-top: 2px solid var(--rule);
+  background: transparent;
+  padding: .55rem 0 .45rem;
+  text-align: left;
+  font-size: clamp(.61rem, .82vw, .72rem);
+  cursor: pointer;
+}
+.chapters button:hover { border-color: var(--ink); }
+.chapters button[aria-current="step"] { border-color: #a25638; font-weight: 700; }
+.static-sequence--reduced figure { width: min(100%, 70rem); }
+.stills { list-style: none; padding: 0; display: grid; gap: 2.5rem; }
+.still-caption { padding-top: 1.05rem; }
+.still-caption h3 { margin-top: .48rem; }
+.still-caption p:last-child { margin-top: .55rem; max-width: 26rem; }
+@media (min-width: 900px) and (min-height: 560px) {
+  .sequence-layout { max-width: min(100%, calc((100svh - 5.25rem) * 16 / 9 + clamp(13rem, 20.2vw, 19rem) + 2rem)); margin-inline: auto; }
+}
+@media (max-width: 899px), (max-height: 559px), (pointer: coarse) {
+  .stills { grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 1.3rem; }
+  .stills li:first-child { grid-column: 1 / -1; }
+}

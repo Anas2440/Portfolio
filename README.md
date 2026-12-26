@@ -1,6 +1,6 @@
-# Anas Parekh’s portfolio
+# Pocket Universe
 
-Single-page React 18 and TypeScript portfolio built with Vite and Tailwind. Section links use URL fragments. GSAP, Lenis, and the lazy Three.js hero enhance the experience where supported.
+Anas Parekh’s single-page portfolio, built with React, TypeScript and Vite. GSAP and Lenis drive desktop motion. RealityFit uses a seekable Blender render on desktop, native scrolling through stills on mobile, and a furnished-room image when reduced motion is requested.
 
 ## Local development
 
@@ -23,7 +23,7 @@ npm audit --omit=dev
 npm run preview
 ```
 
-Keep Vite's development and preview servers on loopback. Verify résumé, favicon, social image, sitemap and robots assets against the production preview. Test section fragments, keyboard navigation, reduced motion and the portal fallback in a browser.
+Keep Vite's development and preview servers on loopback. Verify résumé, favicon, social image, sitemap and robots assets against the production preview. Test section fragments, keyboard navigation, reduced motion and RealityFit’s video fallback in a browser.
 
 ## Netlify
 
@@ -35,4 +35,6 @@ Git already tracks historical `dist` output. Leave its tracking policy in place 
 
 ## Content and assets
 
-Portfolio records live in `src/content/`. Project illustrations are conceptual system diagrams. See [the media checklist](docs/PROJECT_MEDIA_CHECKLIST.md) for capture and permission requirements. The 1200 × 630 share card uses the site's existing AP portal motif. Regenerate it on macOS with `swift scripts/render-social-preview.swift`.
+Portfolio records live in `src/content/`. Add independent work and product management entries through `src/content/workshop.ts`. Commercial projects use typographic layouts pending verified screenshots. See [the media checklist](docs/PROJECT_MEDIA_CHECKLIST.md) for capture and permission requirements.
+
+The transparent hero render uses the supplied animated avatar. RealityFit’s stills and the 24 fps video under `public/media/realityfit/` come from the approved Blender prototype. The 1200 × 630 share image is a browser capture of the homepage.

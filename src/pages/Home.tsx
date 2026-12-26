@@ -1,41 +1,48 @@
-import { lazy } from "react";
-import Hero from "../components/sections/Hero";
-import WorldBackdrop from "../components/WorldBackdrop";
-import DeferredSection from "../components/DeferredSection";
+import { useLayoutEffect, useRef } from 'react';
+import About from '../components/pocket/About';
+import Identity from '../components/pocket/Identity';
+import RealityFit from '../components/pocket/RealityFit';
+import SelectedWork from '../components/pocket/SelectedWork';
+import Workshop from '../components/pocket/Workshop';
+import { gsap } from '../motion/gsap';
 
-const EngineeringOS = lazy(() => import("../components/sections/EngineeringOS"));
-const Projects = lazy(() => import("../components/sections/Projects"));
-const Skills = lazy(() => import("../components/sections/Skills"));
-const BuildJournal = lazy(() => import("../components/sections/BuildJournal"));
-const AboutTimeline = lazy(() => import("../components/sections/AboutTimeline"));
-const ContactSection = lazy(() => import("../components/sections/ContactSection"));
+export default function Home() {
+  const root = useRef<HTMLDivElement>(null);
 
-const Home = () => {
+  useLayoutEffect(() => {
+    const motion = gsap.matchMedia(root);
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      const entrance = gsap.utils.toArray<HTMLElement>('[data-hero]', root.current);
+      gsap.from(entrance, {
+        opacity: 0,
+        y: 16,
+        duration: 0.65,
+        stagger: 0.075,
+        ease: 'power2.out',
+        clearProps: 'opacity,transform',
+      });
+
+      gsap.utils.toArray<HTMLElement>('[data-reveal]', root.current).forEach(heading => {
+        gsap.from(heading, {
+          y: 20,
+          opacity: 0.5,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: { trigger: heading, start: 'top 94%', once: true },
+        });
+      });
+    });
+    return () => motion.revert();
+  }, []);
+
   return (
-    <div className="experience-root relative overflow-x-clip text-ink selection:bg-violet-electric/35 selection:text-ink">
-      <WorldBackdrop />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.018),transparent_14%,transparent_88%,rgba(255,255,255,0.018))]" />
-      <Hero />
-      <DeferredSection anchorId="nodes" minHeightClass="min-h-[900px] md:min-h-[1240px]">
-        <Projects />
-      </DeferredSection>
-      <DeferredSection anchorId="architecture" minHeightClass="min-h-[720px] md:min-h-[940px]">
-        <EngineeringOS />
-      </DeferredSection>
-      <DeferredSection anchorId="capability" minHeightClass="min-h-[760px] md:min-h-[940px]">
-        <Skills />
-      </DeferredSection>
-      <DeferredSection anchorId="journal" minHeightClass="min-h-[720px] md:min-h-[820px]">
-        <BuildJournal />
-      </DeferredSection>
-      <DeferredSection anchorId="timeline" minHeightClass="min-h-[760px] md:min-h-[900px]">
-        <AboutTimeline />
-      </DeferredSection>
-      <DeferredSection anchorId="contact" minHeightClass="min-h-[760px] md:min-h-[820px]">
-        <ContactSection />
-      </DeferredSection>
+    <div ref={root}>
+      <Identity />
+      <SelectedWork />
+      <RealityFit />
+      <Workshop />
+      <About />
     </div>
   );
-};
-
-export default Home;
+}

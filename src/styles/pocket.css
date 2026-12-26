@@ -149,9 +149,9 @@ img { display: block; max-width: 100%; }
 .workshop-project { border-top: 1px solid var(--rule); margin-top: 2.65rem; padding-top: 1.1rem; max-width: 26rem; }
 .workshop-project h3 { font: 400 2.6rem / 1 var(--display); margin: .28rem 0 .5rem; letter-spacing: -.04em; }
 .workshop-project a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
-.workshop-notes > h3 { margin-bottom: .65rem; }
+.workshop-notes > h2 { margin-bottom: .65rem; }
 .workshop-note { border-top: 1px solid var(--rule); padding: 1rem 0 1.25rem; }
-.workshop-note h4 { font: 400 clamp(1.45rem, 2.35vw, 2.25rem) / 1.04 var(--display); letter-spacing: -.027em; margin-bottom: .45rem; }
+.workshop-note h3 { font: 400 clamp(1.45rem, 2.35vw, 2.25rem) / 1.04 var(--display); letter-spacing: -.027em; margin-bottom: .45rem; }
 .workshop-note p { font-size: .9rem; max-width: 55ch; }
 .about { background: #e9ded0; }
 .about-profile { display: grid; grid-template-columns: minmax(0, .57fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 8vw, 8rem); }
@@ -160,13 +160,15 @@ img { display: block; max-width: 100%; }
 .about-lead { font: 400 clamp(1.7rem, 3.2vw, 3.1rem) / 1 var(--display); max-width: 24ch; margin: .58em 0 .45em; letter-spacing: -.032em; }
 .about-profile p:not(.about-lead) { max-width: 51ch; }
 .about-profile .text-link { margin-top: 1.2rem; }
-.history { display: grid; grid-template-columns: minmax(8rem, .4fr) 1fr; gap: 1.45rem 2rem; margin-top: clamp(2.8rem, 6vw, 5.5rem); border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+.history { display: grid; gap: 1.75rem; margin-top: clamp(2.8rem, 6vw, 5.5rem); border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+.history > section { display: grid; grid-template-columns: minmax(max-content, .4fr) minmax(0, 1fr); gap: .75rem 2rem; }
+.history h2.eyebrow { font: 650 .78rem / 1.45 var(--sans); letter-spacing: .14em; }
 .history article + article { margin-top: 1.6rem; }
 .history article > p:last-child { max-width: 62ch; }
-.history h4 { font: 400 clamp(1.55rem, 2.7vw, 2.35rem) / 1.1 var(--display); margin-block: .12em; }
+.history .employer { font: 400 clamp(1.55rem, 2.7vw, 2.35rem) / 1.1 var(--display); margin-block: .12em; }
 .history-date { font-size: .78rem; color: var(--secondary); }
 .history-role { font-weight: 650; font-size: .86rem; margin-bottom: .25rem; }
-.history ul { list-style: none; padding: 0; font-size: .88rem; }
+.history > section > ul { list-style: none; padding: 0; font-size: .88rem; }
 .history li + li { margin-top: .4rem; }
 .history li span { display: inline-block; margin-right: .4rem; color: var(--secondary); }
 .contact { background: var(--ink); color: var(--paper); padding-block: clamp(3.5rem, 7vw, 7rem) 1.3rem; }
@@ -211,8 +213,7 @@ img { display: block; max-width: 100%; }
   .workshop-project { margin-top: 1.5rem; }
   .about-profile { gap: 1.5rem; }
   .portrait { width: min(82%, 24rem); }
-  .history { grid-template-columns: 1fr; gap: .6rem; }
-  .history > h3:not(:first-child) { margin-top: 1rem; }
+  .history > section { grid-template-columns: 1fr; }
   .stills { grid-template-columns: 1fr; gap: 1.8rem; }
   .still-caption h3 { font-size: 2.25rem; margin-top: .3rem; }
   .still-caption { padding-top: .65rem; }

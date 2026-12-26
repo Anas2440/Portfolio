@@ -1,0 +1,120 @@
+.identity-page {
+  max-width: 68rem;
+  padding-block: clamp(1.8rem, 5vw, 4.2rem) clamp(1.75rem, 5vw, 4rem);
+}
+.identity-page h1 {
+  font-size: clamp(2.6rem, 6.8vw, 6.2rem);
+  line-height: .98;
+  font-weight: 700;
+  letter-spacing: -.067em;
+}
+.identity-page h2 {
+  font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+  letter-spacing: -.045em;
+  line-height: 1.13;
+}
+.identity-page h3 {
+  font-size: clamp(1.06rem, 1.7vw, 1.35rem);
+  line-height: 1.16;
+  letter-spacing: -.027em;
+}
+.identity-place, .identity-meta {
+  color: var(--secondary);
+  font-weight: 650;
+  font-size: .79rem;
+}
+.identity-place { margin-bottom: .75rem; }
+.identity-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-areas: 'intro portrait' 'story portrait';
+  column-gap: clamp(1.5rem, 7vw, 6rem);
+  align-items: start;
+}
+.identity-intro { grid-area: intro; align-self: end; }
+.identity-role {
+  margin-top: .66rem;
+  font-size: clamp(1.05rem, 2.1vw, 1.6rem);
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.identity-portrait { grid-area: portrait; width: 100%; max-width: 21rem; justify-self: end; }
+.identity-portrait img { width: 100%; height: auto; border: 1px solid #88735b; }
+.identity-story { grid-area: story; max-width: 56ch; margin-top: .8rem; }
+.identity-story p + p { margin-top: .52rem; }
+.identity-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.15rem; margin-top: .2rem; }
+.identity-actions a, .identity-text-link, .identity-workshop h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: .33rem;
+  min-height: 44px;
+  text-underline-offset: .21em;
+}
+.identity-actions a, .identity-text-link { font-weight: 650; }
+.identity-resume { color: var(--accent); }
+
+.identity-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(1.3rem, 6vw, 5rem);
+  margin-top: clamp(1.2rem, 4vw, 2.6rem);
+  padding-top: clamp(1rem, 2.5vw, 1.7rem);
+  border-top: 1px solid var(--rule);
+}
+.career-entries { list-style: none; padding: 0; margin-top: .4rem; }
+.career-entries > li { padding: .55rem 0 .15rem; border-bottom: 1px solid var(--rule); }
+.career-entries h3 { margin-block: .06rem .14rem; }
+.identity-details summary { align-content: center; min-height: 44px; cursor: pointer; color: var(--secondary); font-weight: 650; font-size: .86rem; }
+.identity-details ul { margin: 0 0 .7rem; padding-inline-start: 1.18rem; font-size: .9rem; }
+.identity-education { margin-top: .95rem; }
+.identity-education p { margin-top: .33rem; }
+.identity-workshop article { border-bottom: 1px solid var(--rule); padding: .58rem 0 .65rem; }
+.identity-workshop article:first-of-type { margin-top: .41rem; }
+.identity-workshop h3 a { min-height: 36px; }
+
+.identity-contact { max-width: 58rem; }
+.contact-opening h1 { max-width: 14ch; text-wrap: balance; }
+.contact-letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.15rem clamp(1.6rem, 5vw, 4rem);
+  margin-block: clamp(1.2rem, 4vw, 2.65rem) .75rem;
+  padding-block: .9rem 1.12rem;
+  border-block: 1px solid var(--rule);
+}
+.contact-message > p:first-child { max-width: 35ch; font-size: clamp(1.06rem, 2.1vw, 1.34rem); line-height: 1.46; }
+.contact-signature { margin-top: .8rem; font-weight: 750; }
+.identity-address { font-style: normal; align-self: start; }
+.identity-email {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  max-width: 100%;
+  font-size: clamp(1.13rem, 2.25vw, 1.6rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+  text-underline-offset: .15em;
+}
+.identity-email svg { flex: none; }
+.identity-contact > .identity-text-link { color: var(--secondary); }
+
+@media (max-width: 650px) {
+  .identity-page { padding-top: 1.45rem; }
+  .identity-opening {
+    grid-template-columns: minmax(0, 1fr) minmax(5rem, 30%);
+    grid-template-areas: 'intro portrait' 'story story';
+    column-gap: .72rem;
+  }
+  .identity-intro { align-self: center; }
+  .identity-role { text-wrap: initial; }
+  .identity-place { margin-bottom: .49rem; }
+  .identity-story { margin-top: .7rem; }
+  .identity-spread, .contact-letter { grid-template-columns: 1fr; }
+  .identity-workshop { padding-top: .9rem; border-top: 1px solid var(--rule); }
+  .identity-workshop h3 a { min-height: 44px; }
+  .contact-letter { gap: .85rem; }
+  .identity-address { grid-row: 1; padding-bottom: .42rem; border-bottom: 1px solid var(--rule); }
+}

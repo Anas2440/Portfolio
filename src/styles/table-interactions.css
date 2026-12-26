@@ -1,0 +1,170 @@
+/* Dimensional cues follow illustrated surfaces. The production art stays in place. */
+.table-lighting {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.table-lighting svg { width: 100%; height: 100%; display: block; }
+.table-lighting .light-portrait { display: none; }
+.table-lighting path {
+  opacity: 0;
+  transition: opacity 190ms ease;
+}
+.light-phone { fill: #faead3; }
+.light-room { fill: #fff1d7; mix-blend-mode: soft-light; }
+.light-notebook { fill: none; stroke: #fff2db; stroke-width: 2; }
+.light-paddle { fill: #ffc07d; stroke: #ffe1b4; stroke-width: 1; }
+
+.object-link { -webkit-tap-highlight-color: transparent; }
+.object-link:focus-visible { outline: none; }
+.object-link .object-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  background: #f6e6d0;
+  border: 1px solid #8f755d;
+  border-radius: 2px;
+  box-shadow: 0 2px 2px #151e123b;
+  line-height: 1.22;
+  padding: .28em .55em;
+  transition: transform 190ms ease, background-color 190ms ease, box-shadow 190ms ease;
+}
+.object-label::before {
+  content: '';
+  width: .38em;
+  height: .38em;
+  flex: none;
+  border-radius: 50%;
+  background: #9e3c12;
+}
+.object-link--phone .object-label { transform: rotate(-3deg); }
+.object-link--notebook .object-label { transform: rotate(-2deg); }
+.object-link--paddle .object-label { transform: rotate(3deg); }
+.object-link--room .object-label {
+  background: #f6e6d0;
+  border-color: transparent;
+  box-shadow: none;
+}
+.object-link--room .object-label::after {
+  width: 1px;
+  height: clamp(.55rem, 1.5vw, 1.6rem);
+  border: 0;
+  border-radius: 0;
+  background: #75543b;
+  top: 100%;
+  left: .68em;
+  transform: rotate(30deg);
+  transform-origin: top;
+}
+.object-link:focus-visible .object-label {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.object-link:active .object-label {
+  transform: translateY(1px);
+  background: #ead1b4;
+  box-shadow: 0 1px 1px #151e1255;
+}
+.table-scene:has(.object-link--phone:is(:focus-visible,:active)) .light-phone,
+[data-table-transition="phone"][data-table-direction="forward"] .light-phone { opacity: .19; }
+.table-scene:has(.object-link--room:is(:focus-visible,:active)) .light-room,
+[data-table-transition="room"][data-table-direction="forward"] .light-room { opacity: .72; }
+.table-scene:has(.object-link--notebook:is(:focus-visible,:active)) .light-notebook,
+[data-table-transition="notebook"][data-table-direction="forward"] .light-notebook { opacity: .85; }
+.table-scene:has(.object-link--paddle:is(:focus-visible,:active)) .light-paddle,
+[data-table-transition="paddle"][data-table-direction="forward"] .light-paddle { opacity: .22; }
+[data-table-transition][data-table-direction="forward"] .table-lighting path { transition: none; }
+
+.folio-entries article:has(a:is(:hover,:focus-visible)) { border-color: var(--accent); }
+.folio-links a:is(:hover,:focus-visible) { color: var(--accent); }
+.folio-index-link { display: inline-flex; align-items: center; gap: .42em; min-height: 36px; }
+.folio-index-link span { transition: translate 160ms ease; }
+.folio-index-link:is(:hover,:focus-visible) span { translate: 2px -2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .object-link:hover .object-label {
+    transform: translateY(-2px);
+    background: #faeedc;
+    box-shadow: 0 4px 5px #151e1244;
+  }
+  .object-link--room:hover .object-label { box-shadow: 0 2px 3px #151e1226; }
+  .table-scene:has(.object-link--phone:hover) .light-phone { opacity: .19; }
+  .table-scene:has(.object-link--room:hover) .light-room { opacity: .72; }
+  .table-scene:has(.object-link--notebook:hover) .light-notebook { opacity: .85; }
+  .table-scene:has(.object-link--paddle:hover) .light-paddle { opacity: .22; }
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+  .folio-entries article .accent-link, .folio-links a, .folio-index-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .3em;
+    min-height: 44px;
+  }
+}
+@media (max-width: 600px) {
+  .table-lighting .light-wide { display: none; }
+  .table-lighting .light-portrait { display: block; }
+  .object-link--room .object-label { border-color: #8f755d; }
+  .object-link .object-label { font-size: .7rem; }
+  .table-cta { min-height: 44px; align-content: start; }
+}
+@media (forced-colors: active) {
+  .object-link .object-label { background: Canvas; color: LinkText; border-color: LinkText; }
+  .object-link:focus-visible .object-label { outline-color: Highlight; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-table-transition] { --table-zoom: 1.085; --table-time: 285ms; }
+  :root[data-table-transition="room"] { --table-zoom: 1.12; --table-time: 300ms; }
+  :root[data-table-transition="notebook"] { --table-zoom: 1.06; }
+  :root[data-table-transition="paddle"] { --table-zoom: 1.1; }
+  :root[data-table-transition="folio"] { --table-time: 270ms; }
+  :root[data-table-transition]::view-transition { pointer-events: none; background: var(--paper); }
+  :root[data-table-transition]::view-transition-group(root) { animation: none; }
+  :root[data-table-transition]::view-transition-image-pair(root) { isolation: auto; }
+  :root[data-table-transition]::view-transition-old(root),
+  :root[data-table-transition]::view-transition-new(root) {
+    animation-duration: var(--table-time);
+    animation-timing-function: cubic-bezier(.25,.62,.27,1);
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+    transform-origin: var(--table-camera, 50% 50%);
+  }
+  :root[data-table-transition][data-table-direction="forward"]::view-transition-old(root) { animation-name: tabletop-enter; z-index: 1; }
+  :root[data-table-transition][data-table-direction="forward"]::view-transition-new(root) { animation-name: tabletop-arrive; }
+  :root[data-table-transition][data-table-direction="back"]::view-transition-old(root) { animation-name: tabletop-leave; z-index: 1; }
+  :root[data-table-transition][data-table-direction="back"]::view-transition-new(root) { animation-name: tabletop-return; }
+  :root[data-table-transition="folio"][data-table-direction="forward"]::view-transition-old(root) { animation-name: folio-close; }
+  :root[data-table-transition="folio"][data-table-direction="back"]::view-transition-old(root) { animation-name: folio-open; }
+  :root[data-table-transition="folio"]::view-transition-new(root) { animation-name: tabletop-arrive; }
+}
+/* Retire the old type before exposing the new page over the paper ground. */
+@keyframes tabletop-enter {
+  from { opacity: 1; transform: scale(1); }
+  50%, to { opacity: 0; transform: scale(var(--table-zoom)); }
+}
+@keyframes tabletop-arrive {
+  from, 50% { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes tabletop-leave {
+  from { opacity: 1; }
+  50%, to { opacity: 0; }
+}
+@keyframes tabletop-return {
+  from, 50% { opacity: 0; transform: scale(var(--table-zoom)); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes folio-close {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+  50%, to { clip-path: polygon(0 0, 42% 0, 47% 100%, 0 100%); opacity: 0; }
+}
+@keyframes folio-open {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+  50%, to { clip-path: polygon(54% 0, 100% 0, 100% 100%, 48% 100%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .table-lighting path, .object-link .object-label, .folio-index-link span { transition: none; }
+  .object-link:active .object-label, .folio-index-link:is(:hover,:focus-visible) span { transform: none; translate: none; }
+}

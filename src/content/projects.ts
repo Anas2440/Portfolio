@@ -146,7 +146,7 @@ export const projects = [
     shortDescription:
       'A localized native experience combining AI conversation, task flows, and in-app purchases.',
     context:
-      'An Arabic-language AI assistant with a complete Arabic interface for task management and conversational chat.',
+      'An Arabic-first conversational AI app with Arabic chat, Arabic voice notes, and English–Arabic translation.',
     theatre: {
       story:
         'Arabic-first is more than translated copy. ChatAlif is shaped around the language, reading direction, conversation rhythm, tasks, and premium moments.',

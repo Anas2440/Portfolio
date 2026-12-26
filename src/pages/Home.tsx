@@ -1,48 +1,38 @@
-import { useLayoutEffect, useRef } from 'react';
-import About from '../components/pocket/About';
-import Identity from '../components/pocket/Identity';
-import RealityFit from '../components/pocket/RealityFit';
-import SelectedWork from '../components/pocket/SelectedWork';
-import Workshop from '../components/pocket/Workshop';
-import { gsap } from '../motion/gsap';
+import TableLighting from '../components/pocket/TableLighting';
+import { tableArt } from '../content/workingTable';
+
+const objects = [
+  { name: 'Commercial work', className: 'phone', href: '#work' },
+  { name: 'RealityFit — in development', className: 'room', href: '#realityfit' },
+  { name: 'Workshop', className: 'notebook', href: '#workshop' },
+  { name: 'PicklerPro', className: 'paddle', href: '#project/picklerpro' },
+];
 
 export default function Home() {
-  const root = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const motion = gsap.matchMedia(root);
-    motion.add('(prefers-reduced-motion: no-preference)', () => {
-      const entrance = gsap.utils.toArray<HTMLElement>('[data-hero]', root.current);
-      gsap.from(entrance, {
-        opacity: 0,
-        y: 16,
-        duration: 0.65,
-        stagger: 0.075,
-        ease: 'power2.out',
-        clearProps: 'opacity,transform',
-      });
-
-      gsap.utils.toArray<HTMLElement>('[data-reveal]', root.current).forEach(heading => {
-        gsap.from(heading, {
-          y: 20,
-          opacity: 0.5,
-          duration: 0.7,
-          ease: 'power2.out',
-          clearProps: 'opacity,transform',
-          scrollTrigger: { trigger: heading, start: 'top 94%', once: true },
-        });
-      });
-    });
-    return () => motion.revert();
-  }, []);
-
   return (
-    <div ref={root}>
-      <Identity />
-      <SelectedWork />
-      <RealityFit />
-      <Workshop />
-      <About />
-    </div>
+    <section className="table-scene" aria-labelledby="opening-title">
+      <picture className="scene-art">
+        <source media="(max-width: 600px)" srcSet={tableArt('hero-mobile.webp')} width="852" height="1846" />
+        <img src={tableArt('hero-desktop.webp')} width="1536" height="1024" alt="" fetchPriority="high" />
+      </picture>
+      <TableLighting />
+      <div className="table-copy">
+        <h1 id="opening-title">I build apps.<span>I keep asking why.</span></h1>
+        <p>iOS engineer. Exploring how ideas become products.</p>
+        <a className="table-cta" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+      </div>
+      <nav className="object-links" aria-label="Explore the tabletop">
+        {objects.map(object => (
+          <a key={object.className} className={`object-link object-link--${object.className}`} data-table-object={object.className} href={object.href}>
+            <span className="object-label">{object.name}</span>
+          </a>
+        ))}
+      </nav>
+      <nav className="table-paths" aria-label="Explore">
+        <a href="#work"><span className="commercial-word">Commercial work</span><span className="short-work">Work</span></a>
+        <a href="#realityfit">RealityFit</a>
+        <a href="#workshop">Workshop</a>
+      </nav>
+    </section>
   );
 }

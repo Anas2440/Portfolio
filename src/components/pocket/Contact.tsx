@@ -1,18 +1,29 @@
 import { ArrowUpRight } from 'lucide-react';
 import { profile } from '../../content';
+import ResumeLink from './ResumeLink';
 
 export default function Contact() {
   return (
-    <footer className="contact" id="contact" tabIndex={-1}>
-      <div className="shell">
-        <h2>Let’s <em>talk.</em></h2>
-        <div className="contact-links">
-          <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight aria-hidden="true" /></a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
-          <a href={`tel:${profile.phone.replace(/ /g, '')}`}>{profile.phone}</a>
+    <section className="shell identity-page identity-contact" id="contact" aria-labelledby="contact-title">
+      <header className="contact-opening">
+        <p className="identity-place">A note from {profile.location.split(',')[0]}</p>
+        <h1 id="contact-title">Thanks for stopping by<span className="accent">.</span></h1>
+      </header>
+      <div className="contact-letter">
+        <div className="contact-message">
+          <p>If something on the table caught your eye, I’d like to hear what you’re working on. You can reach me directly by email.</p>
+          <p className="contact-signature">{profile.name}</p>
         </div>
-        <div className="colophon"><span>{profile.name} / Pocket Universe</span><a href="#">Back to top ↑</a></div>
+        <address className="identity-address">
+          <a className="identity-email" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={19} aria-hidden="true" /></a>
+          <div className="identity-actions">
+            <a href={`tel:${profile.phone.replace(/ /g, '')}`}>{profile.phone}</a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <ResumeLink />
+          </div>
+        </address>
       </div>
-    </footer>
+      <a className="identity-text-link" href="#">← Back to the table</a>
+    </section>
   );
 }

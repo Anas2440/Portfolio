@@ -1,42 +1,69 @@
 import { ArrowUpRight } from 'lucide-react';
+import portrait from '../../../assets/img/logo/Snapchat-1742800486-EDIT.webp';
 import { education, experiences, profile } from '../../content';
-import portrait from '../../../Snapchat-380952888.jpg';
-import resume from '../../../AnasParekh.pdf';
+import { workshopProjects } from '../../content/workshop';
+import ResumeLink from './ResumeLink';
+
+const career = [...experiences].reverse();
+const [degree, ...schooling] = education;
 
 export default function About() {
   return (
-    <section className="about" id="timeline" tabIndex={-1} aria-labelledby="about-title">
-      <div className="shell editorial-section">
-        <div className="about-profile">
-          <figure className="portrait">
-            <img src={portrait} alt={profile.name} width="576" height="1024" loading="lazy" decoding="async" />
-            <figcaption>{profile.location}</figcaption>
-          </figure>
-          <div>
-            <h2 id="about-title" data-reveal>About <em>me</em></h2>
-            <p className="about-lead">I’m {profile.name.split(' ')[0]}, a product-minded engineer based in Ahmedabad.</p>
-            <p>I’ve spent my career building for iOS, from shipping apps across several industries to working on products where a wearable connection or a subscription can shape the whole experience. I’m drawn to making those complicated parts feel clear to the person using the app.</p>
-            <a href={resume} download="AnasParekh.pdf" className="text-link">Download résumé <ArrowUpRight size={16} aria-hidden="true" /></a>
+    <article className="shell identity-page identity-about" id="timeline" aria-labelledby="about-title">
+      <header className="identity-opening">
+        <div className="identity-intro">
+          <p className="identity-place">{profile.location}</p>
+          <h1 id="about-title">I’m Anas<span className="accent">.</span></h1>
+          <p className="identity-role">Native iOS engineer. Independent product builder.</p>
+        </div>
+        <figure className="identity-portrait">
+          <img src={portrait} alt="Anas Parekh wearing glasses and a white shirt" width="720" height="720" decoding="async" />
+        </figure>
+        <div className="identity-story">
+          <p>I started my career shipping native iOS apps at Amin Softtech. At smartData, my work moved into connected products, where Bluetooth devices, live data, and subscriptions all had to work together reliably.</p>
+          <p>I now bring that experience to my own product work, exploring what’s worth building and using prototypes to test how it might work.</p>
+          <div className="identity-actions">
+            <ResumeLink />
+            <a href="#contact">Contact me <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
         </div>
-        <div className="history">
-          <h3 className="eyebrow">Experience</h3>
-          <div>
-            {experiences.map(experience => (
-              <article key={experience.id}>
-                <p className="history-date">{experience.period}</p>
-                <h4>{experience.company}</h4>
-                <p className="history-role">{experience.role}</p>
-                <p>{experience.description}</p>
-              </article>
+      </header>
+
+      <div className="identity-spread">
+        <section aria-labelledby="career-title">
+          <h2 id="career-title">My iOS journey</h2>
+          <ol className="career-entries">
+            {career.map(experience => (
+              <li key={experience.id}>
+                <p className="identity-meta">{experience.period}</p>
+                <h3>{experience.company}</h3>
+                <p>{experience.role}</p>
+                <details className="identity-details">
+                  <summary>Engineering work</summary>
+                  <ul>{experience.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+                </details>
+              </li>
             ))}
-          </div>
-          <h3 className="eyebrow">Education</h3>
-          <ul>
-            {education.map(item => <li key={item.id}><strong>{item.degree}</strong> <span>{item.school}</span></li>)}
-          </ul>
-        </div>
+          </ol>
+          <section className="identity-education" aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <p><strong>{degree.degree}</strong><br />{degree.school}</p>
+            <p>{schooling.map(item => item.degree).join(' and ')} · {schooling[0].school}</p>
+          </section>
+        </section>
+
+        <section className="identity-workshop" aria-labelledby="independent-title">
+          <h2 id="independent-title">Building independently</h2>
+          {workshopProjects.map(project => (
+            <article key={project.id}>
+              <p className="identity-meta">{project.kind}</p>
+              <h3><a href={project.href}>{project.title} <ArrowUpRight size={16} aria-hidden="true" /></a></h3>
+              <p>{project.description}</p>
+            </article>
+          ))}
+          <a className="identity-text-link" href="#workshop">Working notes <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </section>
       </div>
-    </section>
+    </article>
   );
 }

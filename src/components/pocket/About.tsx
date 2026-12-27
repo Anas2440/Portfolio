@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import portrait from '../../../assets/img/logo/anas-miniature-waving.webp';
+import portrait from '../../../assets/img/logo/anas-miniature-transparent.webp';
 import { education, experiences, profile } from '../../content';
 import { workshopProjects } from '../../content/workshop';
 import ResumeLink from './ResumeLink';

@@ -40,7 +40,7 @@
   text-wrap: balance;
 }
 .identity-portrait { grid-area: portrait; width: 100%; max-width: 21rem; justify-self: end; }
-.identity-portrait img { width: 100%; height: auto; border: 1px solid #88735b; }
+.identity-portrait img { width: 100%; height: auto; object-fit: contain; }
 .identity-story { grid-area: story; max-width: 56ch; margin-top: .8rem; }
 .identity-story p + p { margin-top: .52rem; }
 .identity-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.15rem; margin-top: .2rem; }

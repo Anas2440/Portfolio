@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import portrait from '../../../assets/img/logo/Snapchat-1742800486-EDIT.webp';
+import portrait from '../../../assets/img/logo/anas-miniature-waving.webp';
 import { education, experiences, profile } from '../../content';
 import { workshopProjects } from '../../content/workshop';
 import ResumeLink from './ResumeLink';
@@ -17,7 +17,7 @@ export default function About() {
           <p className="identity-role">Native iOS engineer. Independent product builder.</p>
         </div>
         <figure className="identity-portrait">
-          <img src={portrait} alt="Anas Parekh wearing glasses and a white shirt" width="720" height="720" decoding="async" />
+          <img src={portrait} alt="Miniature illustration of Anas Parekh waving hello." width="768" height="768" decoding="async" />
         </figure>
         <div className="identity-story">
           <p>I started my career shipping native iOS apps at Amin Softtech. At smartData, my work moved into connected products, where Bluetooth devices, live data, and subscriptions all had to work together reliably.</p>

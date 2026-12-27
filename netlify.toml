@@ -12,3 +12,9 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[redirects]]
+  from = "https://anasparekh.netlify.app/*"
+  to = "https://anasparekh.me/:splat"
+  status = 301
+  force = true

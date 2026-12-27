@@ -9,7 +9,7 @@ export const profile = {
   phone: '+91 75738 12404',
   location: 'Ahmedabad, Gujarat, India',
   linkedin: 'https://linkedin.com/in/anasparekh',
-  website: 'https://anasparekh.netlify.app',
+  website: 'https://anasparekh.me',
   summary:
     'iOS product engineer building native systems, calm interfaces, and digital products that feel considered at every edge.',
   focus:

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://anasparekh.netlify.app/sitemap.xml
+Sitemap: https://anasparekh.me/sitemap.xml

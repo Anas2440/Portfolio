@@ -31,8 +31,7 @@ export const illustrations: Record<ProjectId | 'picklerpro', Illustration> = {
   "stuudje": {
     "file": "stuudje.webp",
     "alt": "A small communal library with study desk, notebooks and chairs.",
-    "summary": "Student study community, notes and tutoring marketplace.",
-    "source": "https://stuudje-all-one-study-app.appstor.io/"
+    "summary": "Student study community, notes and tutoring marketplace."
   },
   "chatalif": {
     "file": "chat-alif.webp",
@@ -54,8 +53,7 @@ export const illustrations: Record<ProjectId | 'picklerpro', Illustration> = {
   "fettle": {
     "file": "fettle.webp",
     "alt": "A miniature gym with a workout bench, weights and coaching clipboard.",
-    "summary": "Fitness coaching, training plans and progress.",
-    "appStore": "https://apps.apple.com/us/app/fettle/id6461348787"
+    "summary": "Fitness coaching, training plans and progress."
   },
   "mnd-movers-n-dolly": {
     "file": "mnd-movers-n-dolly.webp",

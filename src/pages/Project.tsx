@@ -42,7 +42,7 @@ export function CommercialProject({ project, returnTo }: { project: Project; ret
           <div className="case-access" role="group" aria-label="Project resources">
             <a href={engineeringHref}>iOS engineering ↓</a>
             {project.id === 'first-face' && <a href="https://www.firstface.app/getting-started.html">App tutorials ↗</a>}
-            {product && <a href={product}>{project.id === 'stuudje' ? 'Archived listing' : 'Product site'} ↗</a>}
+            {product && <a href={product}>Product site ↗</a>}
             {store && <a href={store}>App Store ↗</a>}
           </div>
         </div>

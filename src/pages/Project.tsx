@@ -1,60 +1,78 @@
-import { useRef } from 'react';
-import type { Project } from '../content/types';
+import type { Project, ProjectId } from '../content/types';
 import { illustrations, projectHref, tableArt } from '../content/workingTable';
 import RealityScrubber from '../components/collection/RealityScrubber';
 import CommercialExhibit from '../components/exhibits/CommercialExhibits';
 import { engineering } from '../content/projectEngineering';
 import { workshopProjects } from '../content/workshop';
+import CommercialCollection from '../components/CommercialCollection';
 
-export function CommercialProject({ project, returnToIndex }: { project: Project; returnToIndex: boolean }) {
+const relatedProjects: Record<ProjectId, ProjectId[]> = {
+  calmtrade: ['fettle', 'first-face'],
+  'first-face': ['bookbag', 'mnd-movers-n-dolly'],
+  chatalif: ['cliqk', 'stuudje'],
+  wingr: ['cliqk', 'chatalif'],
+  stuudje: ['bookbag', 'chatalif'],
+  cliqk: ['wingr', 'chatalif'],
+  bookbag: ['stuudje', 'first-face'],
+  fettle: ['calmtrade', 'stuudje'],
+  'mnd-movers-n-dolly': ['first-face', 'bookbag'],
+};
+
+export function CommercialProject({ project, returnTo }: { project: Project; returnTo: string }) {
   const art = illustrations[project.id];
-  const links = project.links;
-  const product = links?.live ?? art.source;
-  const store = links?.appStore ?? art.appStore;
+  const product = project.links?.live ?? art.source;
+  const store = project.links?.appStore ?? art.appStore;
   const record = engineering[project.id];
-  const engineeringStart = useRef<HTMLHeadingElement>(null);
-  const related = project.id === 'calmtrade' ? 'first-face' : project.id === 'first-face' ? 'chatalif' : 'calmtrade';
-  const relatedTitle = related === 'chatalif' ? 'ChatAlif' : related === 'first-face' ? 'First Face' : 'CalmTrade';
+  const engineeringHref = `${projectHref(project.slug)}/engineering`;
+  const backLabel = returnTo === '#toolkit' ? 'Technical toolkit'
+    : returnTo === '#about' ? 'Career'
+    : returnTo === '#calmtrade' ? 'CalmTrade story'
+    : returnTo === '#thinking' ? 'Product thinking'
+    : returnTo === '#work/all' ? 'All work'
+    : 'Commercial work';
 
   return (
-    <article className="shell reading detail commercial-detail">
-      <a className="return-link" href={returnToIndex ? '#work/all' : '#work'}>← {returnToIndex ? 'All work' : 'Selected work'}</a>
-      <h1>{project.title}<span className="accent">.</span></h1>
-      <div className="project-access" aria-label="Project resources" role="group">
-        <button type="button" onClick={() => {
-          engineeringStart.current?.scrollIntoView({ block: 'start' });
-          engineeringStart.current?.focus({ preventScroll: true });
-        }}>{record.contribution ? 'My contribution' : 'iOS engineering'} ↓</button>
-        {project.id === 'first-face' && <a href="https://www.firstface.app/getting-started.html">App tutorials ↗</a>}
-        {product && <a href={product}>{project.id === 'stuudje' ? 'Archived listing' : 'Product site'} ↗</a>}
-        {store && <a href={store}>App Store ↗</a>}
-      </div>
-      <div className="project-display">
-        <figure className="detail-art">
-          <img src={tableArt(art.file)} alt={art.alt} width="1536" height="1024" />
-          <figcaption>Concept illustration <span aria-hidden="true">·</span> <a href={tableArt(art.file)} target="_blank" rel="noreferrer">View full artwork</a></figcaption>
+    <article className="commercial-detail story-case">
+      <div className="case-hero">
+        <div className="case-heading">
+          <a className="case-return" href={returnTo}>← {backLabel}</a>
+          <p className="case-category">{project.category}</p>
+          <h1>{project.title}<span>.</span></h1>
+          <p className="case-intro">{art.summary}</p>
+          <div className="case-access" role="group" aria-label="Project resources">
+            <a href={engineeringHref}>iOS engineering ↓</a>
+            {project.id === 'first-face' && <a href="https://www.firstface.app/getting-started.html">App tutorials ↗</a>}
+            {product && <a href={product}>Product site ↗</a>}
+            {store && <a href={store}>App Store ↗</a>}
+          </div>
+        </div>
+        <figure className="case-art">
+          <img src={tableArt(art.file)} alt={art.alt} width="1536" height="1024" fetchPriority="high" />
+          <figcaption><a href={tableArt(art.file)} target="_blank" rel="noreferrer">View concept illustration ↗</a></figcaption>
         </figure>
-        <CommercialExhibit key={project.id} id={project.id} />
       </div>
-      <div className="detail-copy">
-        <p className="detail-intro">{art.summary}</p>
-        {record.contribution && (
-          <><h2 ref={engineeringStart} tabIndex={-1}>My contribution</h2><p>{record.contribution}</p></>
-        )}
-        <h2 ref={record.contribution ? undefined : engineeringStart} tabIndex={record.contribution ? undefined : -1}>iOS engineering</h2>
-        {project.role && <p>{project.role.join(' · ')}</p>}
-        <p>{record.implementation}</p>
-        <details>
-          <summary>Challenge and project notes</summary>
-          {project.problem && <p>{project.problem}</p>}
-          {project.id !== 'cliqk' && project.decisions?.map(decision => <p key={decision}>{decision}</p>)}
-          <p>{record.documentation}</p>
-        </details>
-        <nav className="related-links" aria-label="Related work">
-          <a href={projectHref(related)}>{relatedTitle} ↗</a>
-          <a href="#work/all">All work ↗</a>
-        </nav>
+      <div className="case-evidence">
+        <section className="case-engineering" id="engineering" aria-labelledby="engineering-title" tabIndex={-1}>
+          <h2 id="engineering-title">iOS engineering</h2>
+          {project.role && <p className="case-role">{project.role.join(' · ')}</p>}
+          {record.contribution && <><h3>My contribution</h3><p>{record.contribution}</p></>}
+          <p>{record.implementation}</p>
+          <details>
+            <summary>Challenge and project notes</summary>
+            {project.problem && <p>{project.problem}</p>}
+            {project.id !== 'cliqk' && project.decisions?.map(decision => <p key={decision}>{decision}</p>)}
+            <p>{record.documentation}</p>
+          </details>
+        </section>
+        <div className="case-demo">
+          <CommercialExhibit id={project.id} />
+        </div>
       </div>
+      <section className="all-work case-related" aria-labelledby="related-title">
+        <h2 id="related-title">Related work</h2>
+        <CommercialCollection only={relatedProjects[project.id]} />
+        <a className="case-return" href="#all-work">All commercial work ↗</a>
+      </section>
     </article>
   );
 }

@@ -1,17 +1,26 @@
-import { useLayoutEffect, useRef } from 'react';
-import About from './components/pocket/About';
-import Contact from './components/pocket/Contact';
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
+import type { MouseEvent } from 'react';
+import StoryHeader from './components/StoryHeader';
 import Workshop from './components/pocket/Workshop';
 import { projects } from './content/projects';
-import Home from './pages/Home';
+import PersonalStory from './pages/PersonalStory';
 import { CommercialProject, IndependentProject } from './pages/Project';
-import { Folio, WorkIndex } from './pages/Work';
+import { WorkIndex } from './pages/Work';
 
-import { getTableObject, useTableRoute } from './hooks/useTableRoute';
+function subscribeToHashChange(callback: () => void) {
+  window.addEventListener('hashchange', callback);
+  return () => window.removeEventListener('hashchange', callback);
+}
+
+function readHash() {
+  return window.location.hash.slice(1);
+}
+
+const storyAliases: Record<string, string> = { timeline: 'about', collection: 'work', nodes: 'work' };
 
 export default function App() {
-  const hash = useTableRoute();
-  const [path, slug] = hash.split('/');
+  const hash = useSyncExternalStore(subscribeToHashChange, readHash);
+  const [path, slug, section] = hash.split('/');
   const project = (path === 'project' || path === 'collection')
     ? projects.find(entry => entry.slug === slug || (entry.id === 'chatalif' && slug === 'chat-alif'))
     : undefined;
@@ -20,70 +29,107 @@ export default function App() {
   const page = project ? 'project'
     : realityFit || pickler ? 'independent'
     : path === 'work' && slug === 'all' ? 'index'
-    : ['work', 'collection', 'nodes'].includes(path) ? 'folio'
-    : path === 'about' || path === 'timeline' ? 'about'
     : path === 'workshop' || path === 'journal' ? 'workshop'
-    : path === 'contact' ? 'contact'
     : 'home';
-  const scene = page === 'home' || page === 'folio';
-  const workCurrent = page === 'folio' || page === 'index' || page === 'project';
+
   const main = useRef<HTMLElement>(null);
   const navigation = useRef<HTMLDetailsElement>(null);
-  const previousHash = useRef<string>();
-  const returnSource = useRef('work');
-  const title = project?.title ?? ({
-    home: 'Pocket Universe', folio: 'Selected work', index: 'All work', project: 'Project',
-    independent: realityFit ? 'RealityFit' : 'PicklerPro', about: 'About', workshop: 'Workshop', contact: 'Contact',
-  }[page]);
+  const previousPage = useRef<string>();
+  const returnSource = useRef('#all-work');
+  const storyDeparture = useRef<{ hash: string; href: string; source: string; position: number }>();
+  const title = project?.title ?? {
+    home: 'iOS engineer & product builder', index: 'All work', project: 'Project',
+    independent: realityFit ? 'RealityFit' : 'PicklerPro', workshop: 'Workshop',
+  }[page];
 
   useLayoutEffect(() => {
-    document.title = page === 'home' ? 'Anas Parekh — Pocket Universe' : `${title} · Anas Parekh`;
-    if (hash !== previousHash.current && (hash || previousHash.current !== undefined)) {
-      window.scrollTo(0, 0);
-      const object = hash === '' && previousHash.current ? getTableObject(previousHash.current) : undefined;
-      const returnTarget = object ? main.current?.querySelector<HTMLElement>(`[data-table-object="${object}"]`) : null;
-      (returnTarget ?? main.current)?.focus({ preventScroll: true });
-    }
-    previousHash.current = hash;
-    if (navigation.current) navigation.current.open = false;
-  }, [hash, page, title]);
+    document.title = page === 'home' ? `Anas Parekh — ${title}` : `${title} · Anas Parekh`;
+    const lastPage = previousPage.current;
+    previousPage.current = page;
 
-  const navLinks = () => (
+    if (page === 'home') {
+      const anchor = storyAliases[path] ?? path;
+      const destination = document.getElementById(anchor || 'home');
+      const departure = storyDeparture.current;
+      if (lastPage && lastPage !== 'home' && departure?.hash === hash) {
+        window.scrollTo({ top: departure.position, behavior: 'instant' });
+        const origin = document.getElementById(departure.source.slice(1))
+          ?.querySelector<HTMLAnchorElement>(`a[href="${CSS.escape(departure.href)}"]`);
+        origin?.focus({ preventScroll: true });
+      } else if (destination && (lastPage !== 'home' || anchor !== path)) {
+        destination.scrollIntoView({ behavior: 'instant' });
+        if (lastPage && lastPage !== 'home') {
+          destination.tabIndex = -1;
+          destination.focus({ preventScroll: true });
+        }
+      }
+    } else if (page === 'project' && section === 'engineering') {
+      const engineering = document.getElementById('engineering');
+      engineering?.scrollIntoView({ behavior: 'instant' });
+      engineering?.focus({ preventScroll: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      main.current?.focus({ preventScroll: true });
+    }
+
+    if (navigation.current) navigation.current.open = false;
+  }, [hash, page, path, section, title]);
+
+  if (page === 'home') {
+    return (
+      <PersonalStory intro={previousPage.current === undefined} onProjectOpen={(source, href) => {
+        returnSource.current = source;
+        storyDeparture.current = { hash, href, source, position: window.scrollY };
+      }} />
+    );
+  }
+
+  function skipToContent(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    main.current?.scrollIntoView({ behavior: 'instant' });
+    main.current?.focus({ preventScroll: true });
+  }
+
+  if (project || page === 'index') {
+    return (
+      <div className="story story-subpage" onClick={event => {
+        if (page === 'index' && (event.target as Element).closest('a[href^="#project/"]')) {
+          returnSource.current = '#work/all';
+        }
+      }}>
+        <a className="skip" href="#main-content" onClick={skipToContent}>Skip to content</a>
+        <StoryHeader project />
+        <main id="main-content" ref={main} tabIndex={-1}>
+          {project ? <CommercialProject key={project.id} project={project} returnTo={returnSource.current} /> : <WorkIndex />}
+        </main>
+      </div>
+    );
+  }
+
+  const navLinks = (
     <>
-      <a href="#work" aria-current={workCurrent ? 'page' : undefined}>Work</a>
-      <a href="#about" aria-current={page === 'about' ? 'page' : undefined}>About</a>
-      <a href="#contact" className="accent" aria-current={page === 'contact' ? 'page' : undefined}>Contact <span aria-hidden="true">↗</span></a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact" className="accent">Contact <span aria-hidden="true">↗</span></a>
     </>
   );
 
   return (
-    <div className={scene ? `site site--${page}` : 'site'} onClick={event => {
-      if ((event.target as HTMLElement).closest('a[href^="#project/"]')) returnSource.current = page === 'index' ? 'index' : 'work';
-    }}>
-      <a href="#main-content" className="skip-link" onClick={event => {
-        event.preventDefault();
-        main.current?.scrollIntoView();
-        main.current?.focus({ preventScroll: true });
-      }}>Skip to content</a>
+    <div className="site">
+      <a href="#main-content" className="skip-link" onClick={skipToContent}>Skip to content</a>
       <header className="working-masthead">
         <a className="working-brand" href="#" aria-label="Anas Parekh, home">Anas Parekh<span className="accent">.</span></a>
-        <nav className="desktop-nav" aria-label="Main navigation">{navLinks()}</nav>
+        <nav className="desktop-nav" aria-label="Main navigation">{navLinks}</nav>
         <details className="phone-menu" ref={navigation}>
           <summary>Menu</summary>
           <nav aria-label="Main navigation" onClick={() => {
             if (navigation.current) navigation.current.open = false;
-          }}>{navLinks()}</nav>
+          }}>{navLinks}</nav>
         </details>
       </header>
       <main id="main-content" tabIndex={-1} ref={main}>
-        {page === 'home' && <Home />}
-        {page === 'folio' && <Folio />}
-        {page === 'index' && <WorkIndex />}
-        {project && <CommercialProject key={project.id} project={project} returnToIndex={returnSource.current === 'index'} />}
         {page === 'independent' && <IndependentProject key={title} realityFit={realityFit} />}
-        {page === 'about' && <About />}
         {page === 'workshop' && <Workshop />}
-        {page === 'contact' && <Contact />}
       </main>
     </div>
   );

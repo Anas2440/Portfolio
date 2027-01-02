@@ -1,5 +1,6 @@
+import CommercialCollection from '../components/CommercialCollection';
 import { projects } from '../content/projects';
-import { illustrations, projectHref, tableArt } from '../content/workingTable';
+import { projectHref, tableArt } from '../content/workingTable';
 
 const featured = [projects[0], projects[1]];
 
@@ -34,20 +35,10 @@ export function Folio() {
 
 export function WorkIndex() {
   return (
-    <section className="shell reading work-index">
-      <a className="return-link" href="#work">← Selected work</a>
-      <h1>All work<span className="accent">.</span></h1>
-      <ul>
-        {projects.map(project => (
-          <li key={project.id}>
-            <a href={projectHref(project.slug)}>
-              <img src={tableArt(illustrations[project.id].file)} alt="" width="160" height="110" loading="lazy" />
-              <span><strong>{project.title}</strong><span>{project.category}</span></span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <section className="all-work story-work-index">
+      <a className="case-return" href="#work">← Selected work</a>
+      <h1>Commercial work</h1>
+      <CommercialCollection />
     </section>
   );
 }

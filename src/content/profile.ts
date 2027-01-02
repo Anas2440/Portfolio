@@ -6,7 +6,7 @@ export const profile = {
     'I build thoughtful digital products by turning complex systems into clear, considered experiences.',
   specialty: 'Native iOS engineering is the deepest part of my practice today.',
   email: 'anasparekh5@gmail.com',
-  phone: '+91 75738 12404',
+  phone: '+91 75738 12440',
   location: 'Ahmedabad, Gujarat, India',
   linkedin: 'https://linkedin.com/in/anasparekh',
   website: 'https://anasparekh.me',
